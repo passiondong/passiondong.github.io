@@ -177,11 +177,12 @@
 
     /* RF tools */
     .section.tools { padding-top:0 }
-    .tool-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin-top:32px }
+    .tool-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:32px }
     .tool-card { display:flex; flex-direction:column; align-items:start; position:relative; background:var(--bg-alt);
-      border-radius:var(--radius); padding:34px 36px 24px }
+      border-radius:var(--radius); padding:30px 28px 20px }
     .tool-card > svg { width:42px; height:42px; stroke-width:1.5; color:var(--accent); margin-bottom:26px }
-    .tool-card p { color:var(--text-secondary); margin-block:10px 19px; font-size:17px; text-wrap:pretty; max-width:410px }
+    .tool-card h3 { font-size:22px }
+    .tool-card p { color:var(--text-secondary); margin-block:10px 15px; font-size:16px; text-wrap:pretty; max-width:410px }
     .tool-card .link { margin-top:auto }
     .tool-card .link::after { content:""; position:absolute; inset:0; border-radius:var(--radius) }
     .tool-card:has(.link:focus-visible) { outline:3px solid var(--accent); outline-offset:4px }
@@ -190,23 +191,31 @@
     .foot .link:first-of-type { margin-left:auto }
     .foot .link .icon { width:15px }
     body:has(dialog[open]) { overflow:hidden }
-    .tool-dialog { position:fixed; margin:auto; width:min(890px,calc(100% - 32px)); max-width:none;
-      max-height:90vh; max-height:90dvh; padding:0 34px 32px; border:none; border-radius:var(--radius);
-      color:var(--text); background:var(--bg); overflow:auto; overscroll-behavior:contain }
+    .tool-dialog { position:fixed; margin:auto; width:min(938px,calc(100% - 32px)); max-width:none;
+      max-height:94vh; max-height:94dvh; padding:0 32px 26px; border:none; border-radius:var(--radius);
+      color:var(--text); background:var(--bg); overflow:auto; overscroll-behavior:contain;scroll-padding:95px 0 25px }
     .tool-dialog::backdrop { background:rgba(0,0,0,.46) }
-    [data-theme=dark] .tool-dialog { outline:1px solid var(--border) }
-    .dialog-top { position:sticky; z-index:1; top:0; padding:24px 0 14px; background:var(--bg); gap:14px; justify-content:space-between }
+    .tool-dialog:modal { outline:1px solid var(--border) }
+    .dialog-top { position:sticky; z-index:5; top:0; padding:22px 0 14px; background:var(--bg); gap:14px; justify-content:space-between }
     .dialog-top h2 { font-size:30px }
     .close-dialog { background:var(--bg-alt); flex:none; width:36px; height:36px }
     .tool-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px; margin-block:22px 15px; align-items:start }
     .tool-plot { text-align:center; align-self:center; min-width:0 }
     .fields,.results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
     .fields label { display:flex; flex-direction:column; justify-content:end; gap:6px; color:var(--text-secondary); font-size:14px }
-    .fields input { width:100%; min-height:44px; border-radius:11px; color:var(--text); padding:9px 12px; background:var(--bg);
+    .fields input,.tool-dialog select { min-width:0; width:100%; min-height:44px; border-radius:11px; color:var(--text); padding:9px 12px; background:var(--bg);
       border:1px solid var(--border); font:16px/1.4 var(--mono) }
+    .tool-dialog select { padding-inline:10px 4px; font-family:var(--sans) }
+    .tool-dialog :is(input,select,button,summary):focus-visible { outline-width:2px; outline-offset:2px }
+    .segmented { display:flex; gap:4px; padding:4px; background:var(--bg-alt); border-radius:14px; flex-wrap:wrap; width:fit-content; max-width:100% }
+    .segmented button { min-height:36px; flex:1 0 auto; max-width:100%; border-radius:11px; padding:6px 14px; font-size:14px; font-weight:500; line-height:1.35 }
+    .segmented button[aria-pressed=true] { background:var(--accent); color:white }
+    .equation { font:14px/1.65 var(--mono); overflow-wrap:anywhere; color:var(--text) }
+    .tool-grid > div,.tool-dialog label,.tool-dialog .fields > * { min-width:0 }
+    .notes a { display:inline-block; margin:3px 15px 2px 0; overflow-wrap:anywhere; max-width:100% }
+    .tool-dialog input { font-variant-numeric:tabular-nums }
     .reset,.notes summary,.notes a { color:var(--accent); cursor:pointer }
     .reset { min-height:40px; font-size:14px }
-    #pa-reset { margin-top:10px }
     .error { padding:12px; border-left:3px solid var(--warning); background:var(--bg-alt); color:var(--text) }
     .results { margin-top:14px; gap:10px }
     .results > div { padding:15px; background:var(--bg-alt); border-radius:var(--radius); display:flex; flex-direction:column }
@@ -221,6 +230,7 @@
       #ribbons { stroke:url(#wave-wide) }
     }
     @media (max-width:980px) {
+      .tool-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
       .wrap { width:calc(100% - 68px) }
       .hero-grid { grid-template-columns:55% 45%; padding-block:55px }
       .art>svg { width:142%; left:-10%; height:135%; top:-17.5% }
@@ -245,6 +255,8 @@
       .section { padding-block:62px }
     }
     @media (max-width:750px) {
+      .segmented { width:100% }
+      .segmented button { padding:7px 10px }
       #menu { display:grid }
       .controls { gap:0 }
       .nav { position:absolute; inset:48px 0 auto; background:var(--bg); display:none;
@@ -302,6 +314,7 @@
       .foot .link:last-child { margin-left:auto }
     }
     @media (max-width:440px) {
+      .segmented button { font-size:13px; padding-inline:8px }
       .stats { width:calc(100% - 28px); gap:7px }
       .stat dt { font-size:11.5px }
       .tool-dialog { width:calc(100% - 16px); padding-inline:16px; max-height:94dvh }
@@ -342,17 +355,147 @@
       .track i { background:#0071E3!important; print-color-adjust:exact }
     }
 
+  #pa-bar,#pa-calc,#pa-presets{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+  #pa-presets{gap:14px}
+  #pa-bar{margin-top:4px}
+  #pa-grid{margin:18px 0}
+  #pa-grid .fields{gap:12px}
+  #pa-grid .error{margin-top:12px}
+  #pa-grid .pa-group{display:flex;align-items:end;gap:6px}
+  #pa-grid .pa-group label{flex:1}
+  #pa-grid .pa-group select{width:76px;padding-inline:7px 2px;font-size:14px}
+  #pa-plot svg{max-width:420px;margin:auto}
+  #pa-plot .helper{margin-top:8px}
+  #pa-results{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #pa-results dd{font-size:18px}
+  #pa-results small{display:block;margin-top:5px;color:var(--text-secondary);font:13px/1.35 var(--mono)}
+  #pa-calc{margin-top:18px}
+  #pa-calc .helper{max-width:530px;flex:1 1 300px}
+  #pa-calc button{font-size:15px}
+  #pa-dialog .notes{margin-top:12px}
+  #pa-error{font-size:14px}
+  @media(max-width:840px){#pa-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:440px){
+    #pa-grid .pa-group{grid-column:1 / -1;grid-row:2}
+    #pa-grid .pa-group select{width:88px;font-size:16px}
+    #pa-grid [data-slot=ports]{grid-row:1;grid-column:1/-1}
+    #pa-grid .fields{gap:10px}
+    #pa-results dd{font-size:16px}
+    #pa-grid{margin-block:12px}
+    #pa-presets{width:100%;justify-content:space-between}
+  }
+
+
+  #sm-mode { margin:6px 0 0 }
+  #sm-mode button { min-height:36px }
   .sm-bar,.sm-choices{display:flex;align-items:center;gap:10px}
-  .sm-bar{justify-content:space-between;margin:16px 0;flex-wrap:wrap}
+  .sm-bar{justify-content:space-between;margin:12px 0;flex-wrap:wrap}
   .sm-choices{font-size:14px;gap:5px}
   .sm-choices button{font:500 14px var(--mono);width:36px;height:36px;border-radius:50%;background:var(--bg-alt);color:var(--text)}
   .sm-choices [aria-pressed=true]{background:var(--accent);color:#fff}
   #sm-chart{display:block;width:100%;max-width:340px;margin:auto;touch-action:none;cursor:crosshair;user-select:none}
   #sm-chart text{fill:var(--text-tertiary);font:9px var(--mono);text-anchor:middle}
   #sm-caption{margin:4px 0;text-align:center}
-  #sm-results dd{font-size:clamp(14px,2vw,18px);font-family:var(--mono);overflow-wrap:anywhere}
+  #sm-results dd{font-size:clamp(14px,1.65vw,17px);font-family:var(--mono);overflow-wrap:anywhere}
+  #sm-results dd small { display:block; margin-top:4px; font-size:13px; font-weight:400; color:var(--text-secondary) }
+  #sm-results>div{padding:12px 13px}
+  #sm-first::before,#sm-second::before,#sm-third::before{display:inline-block;content:"";width:.58em;height:.58em;margin-right:.44em;border-radius:50%;background:var(--accent)}
+  #sm-second::before{background:var(--curve-2)}
+  #sm-third::before{background:var(--curve-3)}
+  #sm-rv-info{font-size:13px;line-height:1.5;align-self:center;overflow-wrap:anywhere}
+  #sm-check{font:14px/1.55 var(--mono);color:var(--text);margin-top:10px;overflow-wrap:anywhere}
+  #sm-circuit{display:block;width:100%;max-width:390px;margin:10px auto 0;border-radius:14px;background:var(--bg-alt);color:var(--text)}
+  #sm-circuit text{font:14px var(--mono)}
+  @media(min-width:751px){#sm-chart{max-width:302px}}
   #sm-formula p{margin-block:10px}
+  #sm-formula a{display:block;padding-bottom:6px}
   .sm-eq{font-family:var(--mono);overflow-wrap:anywhere}
+  @media(max-width:375px){#sm-mode button{font-size:13px;padding-inline:10px} #sm-results>div{padding:10px}}
+
+
+  #un-setup { margin:18px 0 20px; align-items:end }
+  #un-presets { display:flex; gap:5px }
+  #un-presets button { min-height:44px; flex:1; padding:0 7px; font:14px var(--mono); color:var(--text); border-radius:11px; background:var(--bg-alt) }
+  #un-presets button[aria-pressed=true] { color:#fff; background:var(--accent) }
+  #un-fields label.un-source, #un-fields label.un-source input { color:var(--accent) }
+  #un-fields label.un-source input { border-color:var(--accent) }
+  #un-fields input::placeholder { color:var(--text-secondary); opacity:1 }
+  #un-reset { margin-top:9px }
+  @media(min-width:690px) { #un-fields { grid-template-columns:repeat(3,minmax(0,1fr)) } }
+  @media(max-width:470px) { #un-setup { grid-template-columns:1fr } }
+
+
+  #mm-mode { display:flex; width:fit-content; max-width:100%; margin:4px 0 15px }
+  #mm-inputs,#mm-fields { margin:15px 0 }
+  #mm-fields label.mm-source, #mm-fields label.mm-source input { color:var(--accent) }
+  #mm-fields input[readonly] { border-color:transparent; background:var(--bg-alt) }
+  #mm-fields input::placeholder { color:var(--text-secondary); opacity:1 }
+  #mm-power { background:var(--border); height:10px; border-radius:8px; overflow:hidden }
+  #mm-reflected { display:block; height:100%; background:var(--accent) }
+  #mm-legend { display:flex; justify-content:space-between; gap:8px; margin-top:6px }
+  #mm-legend > span:first-child { color:var(--accent) }
+  #mm-actions { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;margin-top:8px }
+  #mm-to-smith {font-size:15px}
+  #mm-angle { font:16px var(--mono); color:var(--text) }
+  @media(min-width:690px) { #mm-inputs { grid-template-columns:repeat(3,minmax(0,1fr)) } }
+
+
+  .fr-head,#fr-stages .fr-stage { display:grid;grid-template-columns:26px 1fr 1fr 1.6fr 38px;align-items:center;gap:12px }
+  .fr-head { margin-top:20px;color:var(--text-secondary);font-size:14px }
+  #fr-stages .fr-stage { margin-top:10px }
+  #fr-stages .fr-stage input { min-width:0 }
+  .fr-num,.fr-value { font:14px var(--mono) }
+  .fr-num { color:var(--text-secondary) }
+  .fr-share { display:flex;align-items:center;gap:10px }
+  .fr-track { flex:1;height:8px;border-radius:20px;background:var(--bg-alt);overflow:hidden }
+  .fr-track i { display:block;height:100%;background:var(--accent);border-radius:20px }
+  .fr-value { min-width:6.5ch;text-align:right }
+  .fr-remove { display:grid;place-items:center;border-radius:50%;background:var(--bg-alt);width:36px;height:36px;font-size:22px;line-height:1 }
+  .fr-remove:disabled { opacity:.35;cursor:default;color:var(--text-secondary) }
+  .fr-controls { display:flex;align-items:center;justify-content:space-between;margin:12px 0 4px }
+  .fr-mobile { display:none }
+  #fr-results { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  @media (max-width:700px) {
+    .fr-head,#fr-stages .fr-stage { grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 36px;gap:7px }
+    .fr-head > :last-child { display:none }
+    .fr-share { grid-row:2;grid-column:2/4;gap:6px }
+    .fr-mobile { display:inline;color:var(--text-secondary);font-size:12px }
+    .fr-value { font-size:12px }
+    #fr-stages .fr-stage { margin-top:14px }
+    #fr-results { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  }
+
+
+  .lb-pair { display:flex;align-items:end;gap:5px }
+  .lb-pair label { flex:1;min-width:0 }
+  .lb-pair select { width:auto;max-width:48%;min-width:0;min-height:44px;padding:6px 4px;border-radius:11px;font:14px var(--mono);border:1px solid var(--border);background:var(--bg);color:var(--text) }
+  #lb-grid { align-items:center }
+  #lb-chart { font:14px var(--mono) }
+  #lb-keys { display:flex;gap:5px 14px;flex-wrap:wrap;justify-content:center;align-items:center }
+  #lb-keys > span { display:inline-flex;align-items:center;gap:5px }
+  #lb-keys > span::before { content:"";width:17px;border-top:3px solid var(--accent) }
+  #lb-keys > :last-child::before { border-top:2px dashed var(--curve-2) }
+  #lb-results { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  #lb-results dd { font-size:clamp(16px,1.8vw,19px) }
+  #lb-margin::before { content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warning);margin-right:6px;vertical-align:middle }
+  #lb-margin.lb-met::before { background:var(--success) }
+  #lb-reset,#lb-flag { margin-top:10px }
+  @media(max-width:780px) {
+    #lb-results { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    #lb-keys { font-size:13px }
+    #lb-plot { margin-top:10px }
+  }
+  @media(max-width:750px) {
+    .lb-layout { display:flex;flex-direction:column;margin-top:18px }
+    #lb-grid { display:contents }
+    #lb-plot { order:1;margin-top:24px }
+    #lb-results { margin-top:4px }
+  }
+  @media(max-width:400px) {
+    #lb-grid .lb-pair input { padding-inline:5px;appearance:textfield }
+    #lb-grid .lb-pair input::-webkit-inner-spin-button { appearance:none }
+    #lb-results dd { font-size:15px }
+  }
   </style>
 </head>
 <body id="top">
@@ -522,7 +665,7 @@
               <circle cx="11" cy="9" r="2.5"/><circle cx="30" cy="30" r="2.5"/>
             </svg>
             <h3 id="pa-card-title"><span class="en">PA load line</span><span class="zh">PA 负载线</span></h3>
-            <p><span class="en">Estimate the ideal Class B load and peak current for a target output power.</span><span class="zh">根据目标输出功率估算理想 B 类功放的最优负载和峰值电流。</span></p>
+            <p><span class="en">Estimate load or output power for single-ended and differential Class B amplifiers.</span><span class="zh">双向估算单端或差分 B 类功放的负载与输出功率。</span></p>
             <button class="link" type="button" aria-haspopup="dialog" aria-controls="pa-dialog" aria-labelledby="pa-open pa-card-title">
               <span id="pa-open"><span class="en">Open</span><span class="zh">打开</span></span><span class="chev" aria-hidden="true">›</span>
             </button>
@@ -533,9 +676,51 @@
               <path d="M3.5 22h37M22 3.5a18.5 18.5 0 0 0 18.5 18.5M22 40.5A18.5 18.5 0 0 1 40.5 22M12 6.5C20 14 27 15 40.5 22M12 37.5C20 30 27 29 40.5 22"/>
             </svg>
             <h3 id="smith-card-title"><span class="en">Smith chart</span><span class="zh">史密斯圆图</span></h3>
-            <p><span class="en">Drag a load on the chart and compare two L-network matching solutions.</span><span class="zh">在圆图上拖动负载点，比较两组 L 型匹配方案与元件值。</span></p>
+            <p><span class="en">Drag the load to compare L, π and shunt-stub matching networks.</span><span class="zh">拖动负载点，比较 L 型、π 型和传输线支节匹配方案。</span></p>
             <button class="link" type="button" aria-haspopup="dialog" aria-controls="smith-dialog" aria-labelledby="sm-open smith-card-title">
               <span id="sm-open"><span class="en">Open</span><span class="zh">打开</span></span><span class="chev" aria-hidden="true">›</span>
+            </button>
+          </article>
+          <article class="tool-card reveal">
+            <svg lang="en" class="icon" viewBox="0 0 44 44" aria-hidden="true">
+              <path d="M4 14h34l-7-7M40 30H6l7 7M10 9V6m6 3V4m6 5V6m0 32v-3m6 5v-5m6 3v-3"/>
+              <path d="M7 22h4c4 0 4-5 7-5s4 10 7 10 4-5 7-5h5"/>
+            </svg>
+            <h3 id="units-card-title"><span class="en">RF unit converter</span><span class="zh">射频单位换算</span></h3>
+            <p><span class="en">Convert dBm, watts, dBµV and voltage at a specified resistance.</span><span class="zh">指定负载电阻，在 dBm、瓦特、dBµV 和电压之间换算。</span></p>
+            <button class="link" type="button" aria-haspopup="dialog" aria-controls="units-dialog" aria-labelledby="units-open units-card-title">
+              <span id="units-open"><span class="en">Open</span><span class="zh">打开</span></span><span class="chev" aria-hidden="true">›</span>
+            </button>
+          </article>
+          <article class="tool-card reveal">
+            <svg lang="en" class="icon" viewBox="0 0 44 44" aria-hidden="true">
+              <path d="M4 22h26M34 6v32M39 6v32M4 10 30 22 4 34M6 28 4 34l7 2M19 12l5 7-9 1"/>
+            </svg>
+            <h3 id="mismatch-card-title"><span class="en">Reflection &amp; mismatch</span><span class="zh">反射与失配</span></h3>
+            <p><span class="en">Find VSWR, return loss and reflected power from a complex load or a single metric.</span><span class="zh">从复负载或一项已知指标求驻波比、回波损耗和反射功率占比。</span></p>
+            <button class="link" type="button" aria-haspopup="dialog" aria-controls="mismatch-dialog" aria-labelledby="mismatch-open mismatch-card-title">
+              <span id="mismatch-open"><span class="en">Open</span><span class="zh">打开</span></span><span class="chev" aria-hidden="true">›</span>
+            </button>
+          </article>
+          <article class="tool-card reveal">
+            <svg lang="en" class="icon" viewBox="0 0 44 44" aria-hidden="true">
+              <path d="M3 18h5M8 8l13 10L8 28ZM21 18h4M25 8l13 10-13 10ZM38 18h4M3 36h3l2-3 3 4 3-1h4l2-6 4 10 3-5 4 1 2-4 3 4h5"/>
+            </svg>
+            <h3 id="friis-card-title"><span class="en">Cascaded noise &amp; gain</span><span class="zh">级联噪声与增益</span></h3>
+            <p><span class="en">Build a signal chain and see how each stage affects its overall noise figure and gain.</span><span class="zh">逐级设置增益和噪声系数，查看各级噪声贡献及系统总增益。</span></p>
+            <button class="link" type="button" aria-haspopup="dialog" aria-controls="friis-dialog" aria-labelledby="friis-open friis-card-title">
+              <span id="friis-open"><span class="en">Open</span><span class="zh">打开</span></span><span class="chev" aria-hidden="true">›</span>
+            </button>
+          </article>
+          <article class="tool-card reveal">
+            <svg lang="en" class="icon" viewBox="0 0 44 44" aria-hidden="true">
+              <circle cx="10" cy="16" r="2.4"/><circle cx="34" cy="16" r="2.4"/>
+              <path d="m5 38 5-19 5 19M7 32h6m16 6 5-19 5 19M31 32h6M14 10q5 6 0 12m3-16q9 10 0 20m13-16q-5 6 0 12m-3-16q-9 10 0 20"/>
+            </svg>
+            <h3 id="link-card-title"><span class="en">Link budget</span><span class="zh">链路预算</span></h3>
+            <p><span class="en">Plot received power against distance and check free-space loss and link margin.</span><span class="zh">绘制接收功率随距离的变化，计算自由空间损耗和链路余量。</span></p>
+            <button class="link" type="button" aria-haspopup="dialog" aria-controls="link-dialog" aria-labelledby="link-open link-card-title">
+              <span id="link-open"><span class="en">Open</span><span class="zh">打开</span></span><span class="chev" aria-hidden="true">›</span>
             </button>
           </article>
         </div>
@@ -556,17 +741,33 @@
         <svg lang="en" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
       </button>
     </div>
-    <p class="helper"><span class="en">Ideal single-ended tuned Class B, at the intrinsic device plane.</span><span class="zh">理想单端调谐 B 类，以器件内在端口为参考面。</span></p>
+    <div id="pa-bar">
+      <div class="segmented" id="pa-mode">
+        <button type="button" aria-pressed="true" data-power="true"><span class="en">Power → load</span><span class="zh">功率 → 负载</span></button>
+        <button type="button" aria-pressed="false" data-power="false"><span class="en">Load → power</span><span class="zh">负载 → 功率</span></button>
+      </div>
+      <div id="pa-presets">
+        <button type="button" class="reset" id="pa-example"><span class="en">Differential example</span><span class="zh">差分算例</span></button>
+        <button type="button" class="reset" id="pa-reset"><span class="en">Reset</span><span class="zh">重置</span></button>
+      </div>
+    </div>
     <div class="tool-grid" id="pa-grid">
       <div>
         <div class="fields">
+          <label data-slot="ports"><span><span class="en">Tuned Class B</span><span class="zh">调谐 B 类拓扑</span></span>
+            <select id="pa-ports"><option value="1" data-en="Single-ended" data-zh="单端">Single-ended</option><option value="2" data-en="Differential" data-zh="对称差分">Differential</option></select>
+          </label>
+          <div class="pa-group" id="pa-target">
+            <label><span><span class="en">Output</span><span class="zh">外部输出功率</span></span><input lang="en" type="number" id="pa-power" step="any" value="0.25" required></label>
+            <select id="pa-unit" aria-label="W / dBm"><option>W</option><option>dBm</option></select>
+          </div>
+          <label class="pa-group" id="pa-given" hidden style="display:flex;align-items:stretch"><span><span class="en">PA port (Ω)</span><span class="zh">PA 端口负载 (Ω)</span></span><input lang="en" type="number" id="pa-port" step="any" min="0" value="12.5" required></label>
           <label><span><span class="en">Supply (V)</span><span class="zh">电源电压 (V)</span></span><input lang="en" type="number" id="pa-vdd" inputmode="decimal" step="any" min="0" value="3" required></label>
           <label><span><span class="en">Knee (V)</span><span class="zh">膝点电压 (V)</span></span><input lang="en" type="number" id="pa-vk" inputmode="decimal" step="any" min="0" value="0.5" required></label>
-          <label><span><span class="en">Target power (W)</span><span class="zh">目标基波功率 (W)</span></span><input lang="en" type="number" id="pa-power" inputmode="decimal" step="any" min="0" value="0.25" required></label>
           <label><span><span class="en">External load (Ω)</span><span class="zh">外接负载 (Ω)</span></span><input lang="en" type="number" id="pa-load" inputmode="decimal" step="any" min="0" value="50" required></label>
+          <label><span><span class="en">Matching loss (dB)</span><span class="zh">匹配损耗 (dB)</span></span><input lang="en" type="number" id="pa-loss" inputmode="decimal" step="any" min="0" value="0" required></label>
         </div>
-        <button type="button" class="reset" id="pa-reset"><span class="en">Reset example</span><span class="zh">恢复示例</span></button>
-        <p class="error" id="pa-error" role="alert" hidden><span class="en">Use finite values with supply &gt; knee ≥ 0, positive power and positive load. Check the units and number range.</span><span class="zh">电源电压需大于膝点电压，膝点电压不能为负。功率和负载应为正数。请检查单位及数值范围。</span></p>
+        <p class="error" id="pa-error" role="alert" hidden><span class="en">Require supply &gt; knee ≥ 0, positive resistances and power in W, and nonnegative loss. Check units and numeric range.</span><span class="zh">电源电压需大于膝点电压且膝点非负，电阻和以 W 表示的功率需为正，损耗不能为负。请检查单位及数值范围。</span></p>
       </div>
       <div class="tool-plot" id="pa-plot">
         <svg lang="en" viewBox="0 0 380 240" width="100%" role="img" aria-labelledby="pa-plot-title" style="font:14px var(--mono);display:block">
@@ -584,29 +785,43 @@
           <path id="pa-line" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
           <g fill="var(--accent)"><circle id="pa-knee" cy="28" r="4.5"/><circle id="pa-bias" cy="196" r="4.5"/><circle cx="354" cy="196" r="4.5"/></g>
         </svg>
-        <p class="helper"><span class="en">The device cuts off from the supply voltage to <span id="pa-max-en"></span>.</span><span class="zh">器件在电源电压至 <span id="pa-max-zh"></span> 之间截止。</span></p>
+        <p class="helper"><span class="en">One device · maximum voltage <span id="pa-max-en"></span></span><span class="zh">单管动态负载线 · 峰值电压 <span id="pa-max-zh"></span></span></p>
       </div>
     </div>
     <dl class="results" id="pa-results" aria-live="polite">
-      <div><dt><span class="en">Ideal load</span><span class="zh">理想最优负载</span></dt><dd lang="en" id="pa-r"></dd></div>
-      <div><dt><span class="en">External / ideal load</span><span class="zh">外接阻抗 / 理想负载</span></dt><dd lang="en" id="pa-ratio"></dd></div>
-      <div><dt><span class="en">Device peak current</span><span class="zh">器件峰值电流</span></dt><dd lang="en" id="pa-peak"></dd></div>
-      <div><dt><span class="en">Fundamental peak current</span><span class="zh">基波峰值电流</span></dt><dd lang="en" id="pa-fund"></dd></div>
+      <div><dt><span id="pa-rse"><span class="en">PA port load</span><span class="zh">PA 单端负载</span></span><span id="pa-rde" hidden><span class="en">Differential load</span><span class="zh">PA 差分负载</span></span></dt><dd lang="en" id="pa-r"></dd></div>
+      <div><dt><span class="en">Total output</span><span class="zh">外部总输出功率</span></dt><dd><span id="pa-w"></span><small id="pa-dbm"></small></dd></div>
+      <div><dt><span class="en">Per-branch load</span><span class="zh">每支路负载</span></dt><dd lang="en" id="pa-leg"></dd></div>
+      <div><dt><span class="en">External / PA port</span><span class="zh">外接 / PA 端口阻抗比</span></dt><dd lang="en" id="pa-ratio"></dd></div>
+      <div><dt><span class="en">Device peak</span><span class="zh">单管峰值电流</span></dt><dd lang="en" id="pa-peak"></dd></div>
+      <div><dt><span class="en">Branch RF peak (I₁)</span><span class="zh">支路基波峰值电流</span></dt><dd lang="en" id="pa-fund"></dd></div>
+      <div><dt><span class="en">Total DC input</span><span class="zh">直流总输入功率</span></dt><dd lang="en" id="pa-pdc"></dd></div>
+      <div><dt><span class="en">Output / DC</span><span class="zh">输出 / 直流效率</span></dt><dd lang="en" id="pa-eta"></dd></div>
     </dl>
+    <div id="pa-calc">
+      <p class="helper"><span class="en">Match <span id="pa-match-en"></span> at the fundamental. Only the two resistances transfer to the chart. Set frequency there.</span><span class="zh">基波匹配目标为 <span id="pa-match-zh"></span>。仅将两个阻值带入圆图，请在圆图中设置频率。</span></p>
+      <button type="button" class="link" id="pa-to-smith"><span class="en">Match on Smith chart</span><span class="zh">带入史密斯圆图</span><span class="chev" aria-hidden="true">›</span></button>
+    </div>
     <details class="notes">
       <summary><span class="en">Equations, assumptions and reference</span><span class="zh">公式、适用条件与参考文献</span></summary>
-      <p><span class="en">The matching network transforms the external resistance to Rₒₚₜ at the fundamental. The ratio shown is an impedance ratio. Assume a full sinusoidal voltage swing, half-sine device current and lossless matching.</span><span class="zh">匹配网络在基波处将外接电阻变换为 Rₒₚₜ，显示的变比为阻抗比。假设电压正弦满摆幅、器件电流为半正弦波，匹配网络无损。</span></p>
-      <p lang="en" style="font-family:var(--mono)">V<sub>p</sub> = V<sub>DD</sub> − V<sub>k</sub><br>P = V<sub>p</sub> I<sub>1</sub> / 2<br>R<sub>opt</sub> = V<sub>p</sub>² / (2P)<br>I<sub>pk</sub> = 4P / V<sub>p</sub><br>I<sub>1</sub> = I<sub>pk</sub> / 2</p>
-      <p><span class="en">Check device current and breakdown limits separately. Use load-pull data to refine the actual complex load.</span><span class="zh">需另行核对器件电流与击穿限制，实际最优复负载需结合负载牵引数据确定。</span></p>
+      <p><span class="en">Ideal tuned Class B at the intrinsic device plane. Each branch has full sinusoidal voltage swing and half-sine current. N is 1 for single-ended and 2 for balanced differential operation. Opposite branch voltages double the differential swing, so the differential port sees twice the branch resistance.</span><span class="zh">在器件内在参考面假定理想调谐 B 类工作，电压正弦满摆幅，电流为半正弦。单端 N = 1，对称差分 N = 2。差分时两支路电压等幅反相，端口电压为每支路的两倍，故差分阻抗也是每支路的两倍。</span></p>
+      <p class="equation" lang="en">Vₚ = V<sub>DD</sub> − V<sub>k</sub> &nbsp;·&nbsp; V<sub>max</sub> = V<sub>DD</sub> + Vₚ<br>A = 10<sup>loss(dB)/10</sup><br>R<sub>port</sub> = N² Vₚ² / (2 A P<sub>out</sub>)<br>P<sub>out</sub> = N² Vₚ² / (2 A R<sub>port</sub>)<br>R<sub>branch</sub> = R<sub>port</sub> / N<br>I₁ = Vₚ / R<sub>branch</sub> &nbsp;·&nbsp; I<sub>pk</sub> = 2 I₁<br>P<sub>DC</sub> = N V<sub>DD</sub> I<sub>pk</sub> / π &nbsp;·&nbsp; η = P<sub>out</sub> / P<sub>DC</sub></p>
+      <p><span class="en">Output is total power in watts after the specified loss. Current peaks refer to each device. Efficiency excludes drivers and RF drive power. The real port resistance is an initial estimate. Verify current, breakdown and complex load by device simulation or load-pull. The chart uses a lossless equivalent port and does not synthesize a balun.</span><span class="zh">输出为扣除指定损耗后传到外接负载的总功率，公式用 W。峰值电流对应单管，效率不计驱动级和射频输入功率。端口实阻仅为初估，需另行校核电流、击穿电压及负载牵引结果。圆图只做等效端口的无损匹配，不合成巴伦。</span></p>
       <a href="https://doi.org/10.1017/S1759078725101682" target="_blank" rel="noopener noreferrer"><span class="en">Powell et al., Eqs. 1 and 6, Fig. 2 ›</span><span class="zh">Powell 等，式 1、式 6 及图 2 ›</span></a>
+      <a href="https://home.iitk.ac.in/~nallam/courses/RFIC/2025/slides/PA.pdf#page=10" target="_blank" rel="noopener noreferrer">IIT Kanpur · EE698L, Class B ›</a>
     </details>
   </dialog>
   <dialog id="smith-dialog" class="tool-dialog" aria-labelledby="smith-title">
     <div class="dialog-top">
-      <h2 id="smith-title"><span class="en">Smith chart · L matching</span><span class="zh">史密斯圆图 · L 型匹配</span></h2>
+      <h2 id="smith-title"><span class="en">Smith chart matching</span><span class="zh">史密斯圆图匹配</span></h2>
       <button class="close-dialog" type="button" aria-label="Close" autofocus>
         <svg lang="en" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
       </button>
+    </div>
+    <div class="segmented" id="sm-mode" role="group" aria-label="Matching network">
+      <button type="button" data-mode="l" aria-pressed="true"><span class="en">L network</span><span class="zh">L 型</span></button>
+      <button type="button" data-mode="pi" aria-pressed="false"><span class="en">π network</span><span class="zh">π 型</span></button>
+      <button type="button" data-mode="stub" aria-pressed="false"><span class="en">Shunt stub</span><span class="zh">传输线支节</span></button>
     </div>
     <div class="tool-grid">
       <div>
@@ -615,6 +830,12 @@
           <label><span>Z₀ (Ω)</span><input lang="en" id="sm-z0" type="number" step="any" min="0" value="50"></label>
           <label><span><span class="en">Load R</span><span class="zh">负载电阻 R</span> (Ω)</span><input lang="en" id="sm-r" type="number" step="any" min="0" value="12.5"></label>
           <label><span><span class="en">Load X</span><span class="zh">负载电抗 X</span> (Ω)</span><input lang="en" id="sm-x" type="number" step="any" value="-27.5"></label>
+          <label data-sm="pi" hidden><span><span class="en">Virtual Rᵥ</span><span class="zh">虚拟电阻 Rᵥ</span> (Ω)</span><input lang="en" id="sm-rv" type="number" step="any" min="0" aria-describedby="sm-rv-info"></label>
+          <p data-sm="pi" hidden class="helper" id="sm-rv-info"><span id="sm-bound" lang="en"></span><br><span class="en">Leave blank for half the upper limit.</span><span class="zh">留空取上限的一半。</span></p>
+          <label data-sm="stub" hidden><span><span class="en">Stub end</span><span class="zh">支节终端</span></span>
+            <select id="sm-end"><option value="open">Open</option><option value="short">Short</option></select>
+          </label>
+          <label data-sm="stub" hidden><span>vₚ / c <span class="en">(optional)</span><span class="zh">（可选）</span></span><input lang="en" id="sm-vf" type="number" step="any" min="0" max="1" placeholder="0 &lt; VF ≤ 1"></label>
         </div>
         <div class="sm-bar">
           <div class="sm-choices" id="sm-choices">
@@ -623,12 +844,14 @@
           </div>
           <button type="button" class="reset" id="sm-reset"><span class="en">Reset</span><span class="zh">重置</span></button>
         </div>
-        <p id="sm-error" class="error" role="alert" hidden><span class="en">Enter positive f, Z₀ and R and a finite X. Check units for extreme values.</span><span class="zh">频率、Z₀、R 需为正，X 须为有限数。数值极端时请检查单位。</span></p>
+        <p id="sm-error" class="error" role="alert" hidden></p>
         <div id="sm-data" aria-live="polite">
           <p class="helper" id="sm-order"></p>
           <dl class="results" id="sm-results">
             <div><dt id="sm-first"></dt><dd lang="en" id="sm-v1"></dd></div>
             <div><dt id="sm-second"></dt><dd lang="en" id="sm-v2"></dd></div>
+            <div data-sm="pi" hidden><dt id="sm-third"></dt><dd lang="en" id="sm-v3"></dd></div>
+            <div data-sm="pi" hidden><dt>Rᵥ</dt><dd lang="en" id="sm-used-rv"></dd></div>
             <div><dt>|Γ<sub>L</sub>| ∠°</dt><dd lang="en" id="sm-gamma"></dd></div>
             <div><dt><span class="en">Load VSWR</span><span class="zh">负载驻波比</span></dt><dd lang="en" id="sm-vswr"></dd></div>
           </dl>
@@ -641,23 +864,245 @@
           <g id="sm-grid" stroke="var(--border)" clip-path="url(#sm-rim)"><path d="M-100 0H100" stroke-width=".7"/></g>
           <g id="sm-axis"></g>
           <g id="sm-path" stroke-linecap="round" stroke-width="2.6">
-            <path id="sm-a" stroke="var(--accent)"/><path id="sm-b" stroke="var(--curve-2)"/>
+            <path id="sm-a" stroke="var(--accent)"/><path id="sm-b" stroke="var(--curve-2)"/><path id="sm-c" stroke="var(--curve-3)"/>
             <circle id="sm-mid" r="2.5" fill="var(--curve-2)" stroke="var(--bg)" stroke-width="1"/>
+            <circle id="sm-mid2" r="2.5" fill="var(--curve-3)" stroke="var(--bg)" stroke-width="1"/>
             <circle id="sm-start" r="4" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.2"/>
             <circle r="2.5" fill="var(--bg)" stroke="var(--text)" stroke-width="1.1"/>
           </g>
         </svg>
-        <p class="helper" id="sm-caption"><span class="en">Click or drag inside the chart to set the load. Follow the path to the matched center.</span><span class="zh">点击或拖动圆内的蓝点设置负载，匹配轨迹终点为圆心。</span></p>
+        <p class="helper" id="sm-caption"><span class="en">Click or drag to set the load. Follow the colored steps toward the source.</span><span class="zh">点击或拖动圆内的蓝点设置负载，按颜色依次从负载向源端匹配。</span></p>
+        <svg lang="en" id="sm-circuit" viewBox="0 0 380 108" role="img" aria-label="Network from source (left) to load (right)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"></svg>
+        <p id="sm-check" lang="en"></p>
       </div>
     </div>
     <details id="sm-formula" class="notes">
-      <summary><span class="en">Equations, assumptions and reference</span><span class="zh">公式、适用条件与出处</span></summary>
-      <p><span class="en">The source and line have real impedance Z₀. These single-frequency solutions assume ideal lossless elements and exclude parasitics. Γ and VSWR describe the load before matching.</span><span class="zh">源阻抗和线的特性阻抗均取实数 Z₀。单频计算采用理想无损元件，未考虑寄生效应。Γ 与驻波比均为匹配前的负载值。</span></p>
+      <summary><span class="en">Equations, assumptions and references</span><span class="zh">公式、适用条件与出处</span></summary>
+      <p><span class="en">Real source and reference impedance Z₀, passive load with R &gt; 0, single frequency, lossless elements and no parasitics. Load Γ and VSWR precede matching. Zᵢₙ and |Γᵢₙ| use unrounded values.</span><span class="zh">源阻抗和参考阻抗均为实数 Z₀，负载 R &gt; 0。按单频、无损、无寄生参数计算。负载 Γ 与驻波比为匹配前的值。Zᵢₙ 与 |Γᵢₙ| 由未舍入的匹配参数回代得到。</span></p>
       <p class="sm-eq" lang="en">z = (R + jX)/Z₀ = r + jx, y = 1/z = g + jb<br>Γ = (z − 1)/(z + 1), VSWR = (1 + |Γ|)/(1 − |Γ|)</p>
-      <p><span class="en">From the load, add normalized series reactance Xₛ′ or shunt susceptance Bₚ′ until the next step can reach the chart center. A and B select the two signs.</span><span class="zh">从负载向源端依次加入归一化串联电抗 Xₛ′ 或并联电纳 Bₚ′，使终点落在圆心。A、B 分别选择正、负号。</span></p>
-      <p class="sm-eq" lang="en">r &lt; 1 → u = ±√(r(1−r)), Xₛ′ = u−x, Bₚ′ = u/r<br>r ≥ 1 → v = ±√(g(1−g)), Bₚ′ = v−b, Xₛ′ = v/g</p>
-      <p class="sm-eq" lang="en">ω = 2πf, Xₛ = Z₀Xₛ′, Bₚ = Bₚ′/Z₀<br>Zᴸ = jωL, Zᶜ = 1/(jωC), Y = 1/Z</p>
+      <div data-sm="l">
+        <p><span class="en">Start at the load. A and B use the + and − signs, respectively. Other topologies may also work. A dash denotes an omitted element.</span><span class="zh">从负载向源端匹配。A、B 分别选用正号和负号，其他拓扑也可能有解。短横线表示无需该元件。</span></p>
+        <p class="sm-eq" lang="en">r &lt; 1 → u = ±√(r(1−r)), Xₛ′ = u−x, Bₚ′ = u/r<br>r ≥ 1 → v = ±√(g(1−g)), Bₚ′ = v−b, Xₛ′ = v/g</p>
+      </div>
+      <div data-sm="pi" hidden>
+        <p><span class="en">Two L networks share a virtual resistance Rᵥ. For a complex load, use its equivalent parallel resistance Rₚ and subtract its existing susceptance from the first shunt element. For real loads A is C–L–C and B is L–C–L. The first element may change type or vanish for a complex load.</span><span class="zh">两段 L 网络共用虚拟电阻 Rᵥ。复负载先等效成并联电阻 Rₚ 和电纳，再从首个并联元件的需求中减掉负载已有电纳。纯阻负载下，A 为 C–L–C，B 为 L–C–L。复负载的首个元件可能改变类型或省略。</span></p>
+        <p class="sm-eq" lang="en">Rₚ = Z₀/g = (R² + X²)/R<br>0 &lt; Rᵥ &lt; min(Z₀, Rₚ), a = Rᵥ/Z₀<br>Q₁ = √(Rₚ/Rᵥ − 1), Q₂ = √(Z₀/Rᵥ − 1)<br>s = +1 (A), −1 (B)<br>B₁′ = s·gQ₁ − b, Xₛ′ = s·a(Q₁ + Q₂), B₂′ = s·Q₂</p>
+      </div>
+      <p class="sm-eq" lang="en" id="sm-components">ω = 2πf, Xₛ = Z₀Xₛ′, Bₚ = Bₚ′/Z₀<br>Zᴸ = jωL, Zᶜ = 1/(jωC), Y = 1/Z</p>
+      <div data-sm="stub" hidden>
+        <p><span class="en">Use the same Z₀ and phase velocity for the main line and stub. Move θ from the load toward the source until the normalized admittance is 1 + jbᵈ, then add the shunt stub φ. A and B select opposite signs of bᵈ. Lengths repeat every 180°. A matched load needs no stub.</span><span class="zh">主线和支节采用相同实特性阻抗 Z₀ 与相速度。从负载向源端走过电长度 θ，使归一化导纳为 1 + jbᵈ，再并联电长度为 φ 的支节。A、B 选取符号相反的 bᵈ。两段电长度均以 180° 为周期，负载已匹配时无需支节。</span></p>
+        <p class="sm-eq" lang="en">Γᵈ = Γᴸ exp(−j2θ) = −jbᵈ/(2 + jbᵈ)<br>bᵈ = ±√(((r − 1)² + x²)/r)<br>θ = (∠Γᴸ − ∠Γᵈ)/2 mod π<br><span class="en">Open</span><span class="zh">开路</span> → tan φ = −bᵈ<br><span class="en">Short</span><span class="zh">短路</span> → −cot φ = −bᵈ<br>ℓ = λg · θ/(2π), λg = vₚ/f</p>
+        <p><span class="en">Angles in the equations are in radians. Enter phase velocity as a fraction of c to show millimeters. End effects and junction discontinuities are excluded.</span><span class="zh">公式中的角度使用弧度。输入相速度与真空光速的比值后显示毫米长度。未考虑支节端部效应与结点不连续性。</span></p>
+      </div>
       <a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_III_-_Networks_%28Steer%29/06%253A_Chapter_6/6.4%253A_The_L_Matching_Network" target="_blank" rel="noopener noreferrer">M. Steer, Microwave and RF Design III, §6.4, The L Matching Network ›</a>
+      <a data-sm="pi" hidden href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_III_-_Networks_%28Steer%29/06%3A_Chapter_6/6.6%3A_Multielement_Matching" target="_blank" rel="noopener noreferrer">M. Steer, §6.6, Multielement Matching ›</a>
+      <a data-sm="stub" hidden href="https://wcchew.ece.illinois.edu/chew/ece350/ee350-10.pdf#page=3" target="_blank" rel="noopener noreferrer">W. C. Chew, University of Illinois, Single-Stub Matching ›</a>
+    </details>
+  </dialog>
+  <dialog id="units-dialog" class="tool-dialog" aria-labelledby="units-title">
+    <div class="dialog-top">
+      <h2 id="units-title"><span class="en">RF unit converter</span><span class="zh">射频单位换算</span></h2>
+      <button class="close-dialog" type="button" aria-label="Close" autofocus>
+        <svg lang="en" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <p class="helper"><span class="en">Edit any signal level. Changing the resistance keeps the last edited value fixed, shown in blue.</span><span class="zh">任意信号量均可输入。更改负载电阻时，保持蓝色标出的上次输入值不变。</span></p>
+    <div class="fields" id="un-setup">
+      <label><span><span class="en">Load resistance</span><span class="zh">负载电阻</span> (Ω)</span><input lang="en" id="un-r" type="number" inputmode="decimal" step="any" min="0" value="50" required></label>
+      <div id="un-presets">
+        <button type="button" data-ohms="50" aria-pressed="true">50 Ω</button>
+        <button type="button" data-ohms="75" aria-pressed="false">75 Ω</button>
+        <button type="button" data-ohms="100" aria-pressed="false">100 Ω</button>
+      </div>
+    </div>
+    <div class="fields" id="un-fields">
+      <label><span><span class="en">Power</span><span class="zh">功率</span> (dBm)</span><input lang="en" id="un-dbm" type="number" step="any" value="0"></label>
+      <label><span><span class="en">Power</span><span class="zh">功率</span> (W)</span><input lang="en" id="un-w" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label><span><span class="en">Power</span><span class="zh">功率</span> (mW)</span><input lang="en" id="un-mw" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label><span><span class="en">RMS voltage</span><span class="zh">有效值</span> (dBµV)</span><input lang="en" id="un-dbuv" type="number" step="any"></label>
+      <label><span><span class="en">RMS voltage</span><span class="zh">有效值</span> (V)</span><input lang="en" id="un-vrms" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label><span><span class="en">RMS voltage</span><span class="zh">有效值</span> (mV)</span><input lang="en" id="un-mvrms" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label><span><span class="en">Peak voltage</span><span class="zh">峰值电压</span> (V)</span><input lang="en" id="un-vpk" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label><span><span class="en">Peak-to-peak</span><span class="zh">峰峰值电压</span> (V)</span><input lang="en" id="un-vpp" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label><span><span class="en">RMS current</span><span class="zh">电流有效值</span> (mA)</span><input lang="en" id="un-ma" type="number" inputmode="decimal" min="0" step="any"></label>
+    </div>
+    <button type="button" class="reset" id="un-reset"><span class="en">Reset example</span><span class="zh">恢复示例</span></button>
+    <p class="error" id="un-error" role="alert" hidden><span class="en">Use a positive resistance and a finite signal level. Only dBm and dBµV can be negative. Check the units if values are extreme.</span><span class="zh">电阻必须为正，信号量必须为有限数。仅 dBm 和 dBµV 可输入负数。数值过大或过小时请检查单位。</span></p>
+    <p class="helper" id="un-zero" hidden><span class="en">Zero power corresponds to −∞ dBm and −∞ dBµV.</span><span class="zh">功率为零时，对数值为 −∞ dBm 和 −∞ dBµV。</span></p>
+    <p class="helper"><span class="en">Voltages are across the load. Peak and peak-to-peak values assume a sinusoid with zero DC offset.</span><span class="zh">电压为负载两端的电压。峰值与峰峰值按无直流偏置的正弦波计算。</span></p>
+    <details class="notes">
+      <summary><span class="en">Equations, assumptions and reference</span><span class="zh">公式、适用条件与参考文献</span></summary>
+      <p><span class="en">Use average delivered power P in watts and a purely resistive load R in ohms. The RMS relationships also apply to nonsinusoidal signals.</span><span class="zh">P 为负载吸收的平均功率，单位 W。R 为纯电阻，单位 Ω。功率与有效值之间的关系也适用于非正弦波。</span></p>
+      <p class="equation" lang="en">P<sub>dBm</sub> = 10 log₁₀(P / 1 mW)<br>V<sub>rms</sub> = √(P R), I<sub>rms</sub> = V<sub>rms</sub> / R<br>V<sub>dBµV</sub> = 20 log₁₀(V<sub>rms</sub> / 1 µV)<br>V<sub>pk</sub> = √2 V<sub>rms</sub>, V<sub>pp</sub> = 2 V<sub>pk</sub></p>
+      <p><span class="en">Example at 50 Ω</span><span class="zh">50 Ω 算例</span> · 0 dBm = 1 mW ≈ 223.607 mV RMS ≈ 106.990 dBµV.</p>
+      <a href="https://www.analog.com/en/resources/technical-articles/2022/07/16/07/23/guide-to-rf-tuners-and-dbm-to-dbuv-conversion.html" target="_blank" rel="noopener noreferrer" lang="en">Analog Devices, CATV dBm, dBmV, and dBµV Conversions ›</a>
+    </details>
+  </dialog>
+  <dialog id="mismatch-dialog" class="tool-dialog" aria-labelledby="mismatch-title">
+    <div class="dialog-top">
+      <h2 id="mismatch-title"><span class="en">Reflection &amp; mismatch</span><span class="zh">反射与失配</span></h2>
+      <button class="close-dialog" type="button" aria-label="Close" autofocus>
+        <svg lang="en" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <div id="mm-mode" class="segmented">
+      <button type="button" id="mm-scalar" aria-pressed="true"><span class="en">Convert</span><span class="zh">指标互算</span></button>
+      <button type="button" id="mm-load" aria-pressed="false"><span class="en">From impedance</span><span class="zh">从阻抗计算</span></button>
+    </div>
+    <p class="helper" id="mm-hint"><span class="en">Edit any field. The blue value drives the conversion. Return loss is positive for a partial reflection.</span><span class="zh">编辑任意一项即可换算。蓝色标出当前输入值。部分反射时，回波损耗取正值。</span></p>
+    <div id="mm-zdata" hidden>
+      <div class="fields" id="mm-inputs">
+        <label><span><span class="en">Reference</span><span class="zh">参考阻抗</span> Z₀ (Ω)</span><input lang="en" id="mm-z0" type="number" inputmode="decimal" step="any" min="0" value="50"></label>
+        <label><span><span class="en">Load</span><span class="zh">负载电阻</span> R (Ω)</span><input lang="en" id="mm-r" type="number" inputmode="decimal" step="any" min="0" value="25"></label>
+        <label><span><span class="en">Reactance</span><span class="zh">负载电抗</span> X (Ω)</span><input lang="en" id="mm-x" type="number" step="any" value="25"></label>
+      </div>
+      <p class="helper" id="mm-phase"><span class="en">Reflection phase</span><span class="zh">反射系数相位</span> ∠Γ = <span id="mm-angle" lang="en"></span></p>
+    </div>
+    <div class="fields" id="mm-fields">
+      <label><span><span class="en">Magnitude</span><span class="zh">反射系数幅度</span> |Γ|</span><input lang="en" id="mm-g" type="number" inputmode="decimal" min="0" max="1" step="any"></label>
+      <label><span><span class="en">VSWR</span><span class="zh">电压驻波比</span></span><input lang="en" id="mm-vswr" type="number" inputmode="decimal" min="1" step="any"></label>
+      <label><span><span class="en">Return loss</span><span class="zh">回波损耗</span> (dB)</span><input lang="en" id="mm-rl" type="number" inputmode="decimal" min="0" step="any" value="10"></label>
+      <label><span><span class="en">Mismatch loss</span><span class="zh">失配损耗</span> (dB)</span><input lang="en" id="mm-ml" type="number" inputmode="decimal" min="0" step="any"></label>
+      <label><span><span class="en">Reflected power</span><span class="zh">反射功率占比</span> (%)</span><input lang="en" id="mm-ref" type="number" inputmode="decimal" min="0" max="100" step="any"></label>
+      <label><span><span class="en">Accepted power</span><span class="zh">负载吸收功率占比</span> (%)</span><input lang="en" id="mm-acc" type="number" inputmode="decimal" min="0" max="100" step="any"></label>
+    </div>
+    <div id="mm-bar">
+      <div id="mm-power" aria-hidden="true"><i id="mm-reflected"></i></div>
+      <div class="helper" id="mm-legend">
+        <span><span class="en">Reflected</span><span class="zh">反射</span> <span id="mm-pct-r" lang="en"></span></span>
+        <span><span class="en">Accepted</span><span class="zh">负载吸收</span> <span id="mm-pct-a" lang="en"></span></span>
+      </div>
+    </div>
+    <p class="error" id="mm-error" role="alert" hidden>
+      <span id="mm-bounds"><span class="en">Use |Γ| from 0 to 1, VSWR ≥ 1, nonnegative losses and percentages from 0 to 100.</span><span class="zh">|Γ| 的范围是 0 到 1，驻波比应至少为 1，损耗不能为负，百分比为 0 到 100。</span></span>
+      <span id="mm-zbounds"><span class="en">Use Z₀ &gt; 0, R ≥ 0 and a finite X.</span><span class="zh">请输入正的参考阻抗、非负负载电阻和有限电抗。</span></span>
+      <span id="mm-limit"><span class="en">The result is outside the numerical range.</span><span class="zh">结果超出数值范围。</span></span>
+    </p>
+    <div id="mm-actions">
+      <button type="button" class="reset" id="mm-reset"><span class="en">Reset example</span><span class="zh">恢复示例</span></button>
+      <button type="button" class="link" id="mm-to-smith" hidden><span class="en">Match on Smith chart</span><span class="zh">带入史密斯圆图</span><span class="chev" aria-hidden="true">›</span></button>
+    </div>
+    <details class="notes">
+      <summary><span class="en">Equations, assumptions and references</span><span class="zh">公式、适用条件与参考文献</span></summary>
+      <p><span class="en">One passive load at a single interface, with a real, positive reference impedance. Powers are relative to incident power. Magnitude alone cannot determine phase. At a perfect match, the phase of Γ is undefined.</span><span class="zh">假设单个无源负载、单个反射界面和正实参考阻抗。功率均以入射功率为基准。仅凭幅度无法确定相位，完全匹配时 Γ 的相位无定义。</span></p>
+      <p class="equation" lang="en">Z<sub>L</sub> = R + jX, Γ = (Z<sub>L</sub> − Z₀)/(Z<sub>L</sub> + Z₀)<br>g = |Γ|, VSWR = (1 + g)/(1 − g)<br>RL = −20 log₁₀(g), ML = −10 log₁₀(1 − g²)<br>P<sub>ref</sub>/P<sub>inc</sub> = g², P<sub>acc</sub>/P<sub>inc</sub> = 1 − g²</p>
+      <p><span class="en">Example</span><span class="zh">算例</span> · RL = 10 dB → |Γ| ≈ 0.31623, VSWR ≈ 1.925, ML ≈ 0.458 dB.</p>
+      <a href="https://markimicrowave.com/technical-resources/tools/vswr-return-loss-converter/" target="_blank" rel="noopener noreferrer" lang="en">Marki Microwave, VSWR Converter ›</a><br>
+      <a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Fundamentals_of_Microwave_and_RF_Design_%28Steer%29/03%3A_Transmission_Lines/3.06%3A_Summary" target="_blank" rel="noopener noreferrer" lang="en">M. Steer, Fundamentals of Microwave and RF Design, §3.6 ›</a>
+    </details>
+  </dialog>
+  <dialog id="friis-dialog" class="tool-dialog" aria-labelledby="friis-title">
+    <div class="dialog-top">
+      <h2 id="friis-title"><span class="en">Cascaded noise &amp; gain</span><span class="zh">级联噪声与增益</span></h2>
+      <button class="close-dialog" type="button" aria-label="Close" autofocus>
+        <svg lang="en" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <p class="helper"><span class="en">Enter stages from input to output. A 1 dB passive loss at 290 K has −1 dB gain and 1 dB noise figure (NF).</span><span class="zh">按信号从输入到输出的顺序填写。在 290 K 下，插损 1 dB 的无源器件对应增益 −1 dB、噪声系数 1 dB。</span></p>
+    <div class="fr-head" aria-hidden="true">
+      <span>#</span><span><span class="en">Gain</span><span class="zh">增益</span> (dB)</span><span>NF (dB)</span>
+      <span><span class="en">Share of added noise</span><span class="zh">附加噪声占比</span></span>
+    </div>
+    <div id="fr-stages"></div>
+    <div class="fr-controls">
+      <button class="reset" id="fr-add" type="button"><span class="en">+ Add stage</span><span class="zh">＋ 添加一级</span></button>
+      <button class="reset" id="fr-reset" type="button"><span class="en">Reset example</span><span class="zh">恢复示例</span></button>
+    </div>
+    <p class="error" id="fr-error" role="alert" hidden><span class="en">Enter a gain and nonnegative noise figure for each stage. Check for missing or extreme values.</span><span class="zh">请输入每一级的增益和非负噪声系数，并检查是否有空值或极端数值。</span></p>
+    <dl class="results" id="fr-results" aria-live="polite">
+      <div><dt><span class="en">Total gain</span><span class="zh">总增益</span></dt><dd lang="en" id="fr-gain"></dd></div>
+      <div><dt><span class="en">Cascade NF</span><span class="zh">级联噪声系数</span></dt><dd lang="en" id="fr-nf"></dd></div>
+      <div><dt><span class="en">Noise factor</span><span class="zh">线性噪声因子</span></dt><dd lang="en" id="fr-factor"></dd></div>
+      <div><dt><span class="en">Noise temperature</span><span class="zh">等效输入噪声温度</span></dt><dd lang="en" id="fr-temp"></dd></div>
+    </dl>
+    <details class="notes">
+      <summary><span class="en">Equations, assumptions and references</span><span class="zh">公式、适用条件与参考文献</span></summary>
+      <p><span class="en">Friis’ equation assumes matched, linear stages with uncorrelated noise, a common signal bandwidth and a 290 K reference temperature. Use available power gains. Account for image noise separately in frequency converters.</span><span class="zh">Friis 公式假设各级匹配、线性工作、噪声互不相关，采用相同信号带宽及 290 K 参考温度。增益取可用功率增益，变频器需另行考虑镜像噪声。</span></p>
+      <p class="equation">Gᵢ = 10<sup>Gᵢ,dB / 10</sup> &nbsp; Fᵢ = 10<sup>NFᵢ / 10</sup><br>
+        Cᵢ = (Fᵢ − 1) / ∏<sub>j&lt;i</sub> Gⱼ<br>
+        F = 1 + ∑ Cᵢ &nbsp; NF = 10 log₁₀ F<br>
+        G<sub>total,dB</sub> = ∑ Gᵢ,dB &nbsp; T<sub>e</sub> = 290 (F − 1) K</p>
+      <p><span class="en">The bars show Cᵢ / ∑ Cᵢ, the fraction of added noise referred to the chain input. They exclude source noise. A dash means the share is undefined.</span><span class="zh">条形图显示 Cᵢ / ∑ Cᵢ，即各级折算到链路输入端的附加噪声占比，不含信号源噪声。总附加噪声为零时占比无定义，显示为横线。</span></p>
+      <a href="https://doi.org/10.1109/JRPROC.1944.232049" target="_blank" rel="noopener noreferrer">H. T. Friis, Noise Figures of Radio Receivers ›</a><br>
+      <a href="https://www.analog.com/media/en/training-seminars/tutorials/mt-006.pdf#page=8" target="_blank" rel="noopener noreferrer">Analog Devices MT-006, Fig. 7 ›</a>
+    </details>
+  </dialog>
+  <dialog id="link-dialog" class="tool-dialog" aria-labelledby="link-title">
+    <div class="dialog-top">
+      <h2 id="link-title"><span class="en">Link budget</span><span class="zh">链路预算</span></h2>
+      <button class="close-dialog" type="button" aria-label="Close" autofocus>
+        <svg lang="en" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <p class="helper"><span class="en">Free-space, far-field line of sight. Enter any feedline, atmospheric and rain losses explicitly.</span><span class="zh">适用于自由空间远场视距链路。馈线、大气和雨衰损耗须另行输入。</span></p>
+    <div class="lb-layout">
+    <div id="lb-grid" class="tool-grid">
+      <div>
+        <div class="fields">
+          <div class="lb-pair">
+            <label><span><span class="en">Frequency</span><span class="zh">频率</span></span><input lang="en" id="lb-f" type="number" step="any" min="0" required value="28"></label>
+            <select id="lb-fu" aria-label="Frequency unit / 频率单位">
+              <option value="1e6">MHz</option><option value="1e9" selected>GHz</option><option value="1e12">THz</option>
+            </select>
+          </div>
+          <div class="lb-pair">
+            <label><span><span class="en">Distance</span><span class="zh">距离</span></span><input lang="en" id="lb-d" type="number" step="any" min="0" required value="100"></label>
+            <select id="lb-du" aria-label="Distance unit / 距离单位">
+              <option value="0.01">cm</option><option value="1" selected>m</option><option value="1000">km</option>
+            </select>
+          </div>
+          <label><span><span class="en">TX power</span><span class="zh">发射功率</span> (dBm)</span><input lang="en" id="lb-tx" type="number" step="any" required value="10"></label>
+          <label><span><span class="en">Sensitivity</span><span class="zh">接收灵敏度</span> (dBm)</span><input lang="en" id="lb-sens" type="number" step="any" required value="-70"></label>
+          <label><span><span class="en">TX gain</span><span class="zh">发射天线增益</span> (dBi)</span><input lang="en" id="lb-gt" type="number" step="any" required value="15"></label>
+          <label><span><span class="en">RX gain</span><span class="zh">接收天线增益</span> (dBi)</span><input lang="en" id="lb-gr" type="number" step="any" required value="15"></label>
+          <label><span><span class="en">TX feed loss</span><span class="zh">发射馈线损耗</span> (dB)</span><input lang="en" id="lb-lt" type="number" step="any" min="0" required value="1"></label>
+          <label><span><span class="en">Other losses</span><span class="zh">其他损耗</span> (dB)</span><input lang="en" id="lb-loss" type="number" step="any" min="0" required value="1"></label>
+        </div>
+        <button class="reset" id="lb-reset" type="button"><span class="en">Reset example</span><span class="zh">恢复示例</span></button>
+      </div>
+      <div id="lb-plot" class="tool-plot">
+        <div class="helper" id="lb-keys">
+          <span><span class="en">Received power</span><span class="zh">接收功率</span></span>
+          <span><span class="en">Sensitivity</span><span class="zh">接收灵敏度</span></span>
+        </div>
+        <svg lang="en" id="lb-chart" viewBox="0 0 380 248" width="100%" role="img" aria-labelledby="lb-keys lb-caption">
+          <g stroke="var(--border)" stroke-width="1" fill="none">
+            <path d="M64 26H352V211H64ZM64 118.5H352M208 26V211"/>
+          </g>
+          <g fill="var(--text-tertiary)" text-anchor="end">
+            <text x="56" y="16">dBm</text><text x="56" y="31" id="lb-yhi"/>
+            <text x="56" y="123" id="lb-ymid"/><text x="56" y="216" id="lb-ylo"/>
+          </g>
+          <g fill="var(--text-tertiary)" text-anchor="middle">
+            <text id="lb-near" x="64" y="234"/><text id="lb-center" x="208" y="234"/><text id="lb-far" x="352" y="234"/>
+          </g>
+          <path id="lb-threshold" fill="none" stroke="var(--curve-2)" stroke-dasharray="6 4" stroke-width="2"/>
+          <path id="lb-curve" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>
+          <circle id="lb-dot" cx="208" r="5" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+        </svg>
+        <p class="helper" id="lb-caption"><span class="en">Distance on a log scale. The dot marks your distance d. Other losses stay fixed.</span><span class="zh">距离为对数轴。圆点标示输入距离 d，曲线保持其他损耗不变。</span></p>
+      </div>
+    </div>
+    <p class="error" role="alert" id="lb-error" hidden><span class="en">Use positive frequency and distance, and nonnegative losses. Check for blank fields or extreme values.</span><span class="zh">频率和距离须为正数，损耗须非负。请检查空值、单位或极端数值。</span></p>
+    <p class="error" role="alert" id="lb-flag" hidden><span class="en">The distance is within one wavelength or the calculated RX power exceeds TX power. Check the far-field assumption and the input units before using this estimate.</span><span class="zh">距离不超过一个波长，或计算的接收功率高于发射功率。此时估算不可靠，请核查远场条件和输入单位。</span></p>
+    <dl class="results" id="lb-results" aria-live="polite">
+      <div><dt><span class="en">Free-space loss</span><span class="zh">自由空间损耗</span></dt><dd lang="en" id="lb-fspl"></dd></div>
+      <div><dt>EIRP</dt><dd lang="en" id="lb-eirp"></dd></div>
+      <div><dt><span class="en">Received power</span><span class="zh">接收功率</span></dt><dd lang="en" id="lb-rx"></dd></div>
+      <div><dt><span class="en">Link margin</span><span class="zh">链路余量</span></dt><dd lang="en" id="lb-margin"></dd></div>
+    </dl>
+    </div>
+    <details class="notes">
+      <summary><span class="en">Equations, assumptions and references</span><span class="zh">公式、适用条件与参考文献</span></summary>
+      <p class="equation">λ = c/f &nbsp; c = 299 792 458 m/s<br>
+        L<sub>fs</sub> = 20 log₁₀(4πd/λ)<br>
+        EIRP = P<sub>TX</sub> + G<sub>TX</sub> − L<sub>TX</sub><br>
+        P<sub>RX</sub> = EIRP + G<sub>RX</sub> − L<sub>fs</sub> − L<sub>other</sub><br>
+        M = P<sub>RX</sub> − P<sub>min</sub></p>
+      <p><span class="en">Use Hz and metres in the equations. Powers are in dBm, antenna gains toward the other terminal in dBi, losses and margin in dB. Other losses include the RX feed and any additional propagation or polarization loss. A negative margin means the signal falls below the specified sensitivity.</span><span class="zh">公式采用 Hz 与 m。功率单位为 dBm，天线沿链路方向的增益为 dBi，损耗与余量为 dB。其他损耗包括接收馈线及附加传播、极化损耗。余量为负表示接收功率低于给定灵敏度。</span></p>
+      <p><span class="en">Check the far-field distance for both antennas across the plotted range. Assume matched antennas, aligned polarization and unobstructed propagation. The curve illustrates spreading loss only. It cannot predict fading or link availability.</span><span class="zh">需对图示距离范围另行核实两端天线的远场条件。假定天线匹配、极化对准、无遮挡。曲线只展示空间扩散损耗随距离的变化，不能预测衰落或链路可用率。</span></p>
+      <a href="https://www.itu.int/rec/R-REC-P.525-5-202411-I/en" target="_blank" rel="noopener noreferrer">ITU-R P.525-5, §2.3, Eq. (5) ›</a><br>
+      <a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Book%253A_Electromagnetics_II_%28Ellingson%29/10%253A_Antennas/10.14%253A_Friis_Transmission_Equation" target="_blank" rel="noopener noreferrer">S. W. Ellingson, Friis Transmission Equation, §10.14 ›</a>
     </details>
   </dialog>
   <script>
@@ -676,6 +1121,7 @@
         (dark ? 'Switch to light mode' : 'Switch to dark mode'));
       nav.setAttribute('aria-label', zh ? '主导航' : 'Main navigation');
       document.querySelectorAll('.close-dialog').forEach(btn => btn.setAttribute('aria-label',zh ? '关闭' : 'Close'));
+      document.querySelectorAll('option[data-en][data-zh]').forEach(opt=>opt.textContent=zh?opt.dataset.zh:opt.dataset.en);
       menu.setAttribute('aria-label', zh ? '菜单' : 'Menu');
     }
     setLabels();
@@ -776,56 +1222,41 @@
   })();
 
   (() => {
-    // Animate only on entry. Content stays readable with scripting or motion disabled.
-    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const observer = new IntersectionObserver(items => {
-        for (const {target,isIntersecting} of items) {
-          if (!isIntersecting) continue;
-          target.classList.add('enter');
-          target.addEventListener('animationend',() => target.classList.remove('enter'),{once:true});
-          observer.unobserve(target);
-        }
-      }, {rootMargin:'0px 0px -8px 0px'});
-      document.querySelectorAll('.reveal').forEach(node => {
-        if (node.getBoundingClientRect().top >= innerHeight - 8) observer.observe(node);
-      });
-    }
-    for (const button of document.querySelectorAll('.tool-card button')) {
-      const dialog = document.getElementById(button.getAttribute('aria-controls'));
-      const close = dialog.querySelector('.close-dialog');
-      button.addEventListener('click',() => {
-        dialog.showModal();
-        dialog.scrollTop = 0;
-        close.focus({preventScroll:true});
-      });
-      close.addEventListener('click',() => dialog.close());
-      dialog.addEventListener('click',event => {
-        if (event.target !== dialog) return;
-        const box = dialog.getBoundingClientRect();
-        if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
-      });
-      dialog.addEventListener('close',() => button.focus({preventScroll:true}));
-    }
-  })();
-
-  (() => {
   const get = key => document.getElementById('pa-' + key);
-  const inputs = ['vdd','vk','power','load'].map(get);
+  const inputs = ['vdd','vk','power','load','port','loss'].map(get);
+  const modes = [...get('mode').querySelectorAll('button')];
+  let fromPower=true, unit='W', pair=null;
   const fmt = n => String(Number(n.toPrecision(5)));
   const text = (key,s) => { get(key).textContent = s; };
   const attr = (key,name,val) => get(key).setAttribute(name,val);
   function update() {
-    const [vdd,vk,p,load] = inputs.map(el => el.valueAsNumber);
-    const vp = vdd - vk, vmax = vdd + vp, ip = 4*p/vp, r = 2*vp/ip, ratio = load/r;
-    const ok = vk >= 0 && vmax > vdd && [vp,p,load,vmax,ip,ip/2,r,ratio].every(n => n > 0 && Number.isFinite(n));
+    const [vdd,vk,entered,load,port,loss] = inputs.map(el => el.valueAsNumber);
+    const N=Number(get('ports').value), vp=vdd-vk, vmax=vdd+vp, attenuation=10**(loss/10);
+    const c=(N*vp)**2/(2*attenuation);
+    const p=fromPower ? (unit==='W'?entered:10**((entered-30)/10)) : c/port;
+    const r=fromPower ? c/p : port, rb=r/N, ip=2*vp/rb, ratio=load/r;
+    const pdc=N*vdd*ip/Math.PI, eta=100*p/pdc;
+    const ok = vk>=0 && loss>=0 && vmax>vdd && [vp,p,load,vmax,ip,ip/2,r,rb,ratio,pdc,eta].every(n=>n>0&&Number.isFinite(n));
     get('error').hidden = ok;
-    get('plot').hidden = get('results').hidden = !ok;
+    get('plot').hidden = get('results').hidden = get('calc').hidden = !ok;
+    pair=null;
     if (!ok) return;
+    pair={reference:r,resistance:load,reactance:0,p};
+    get('rde').hidden=N!==2;
+    get('rse').hidden=N===2;
     text('r',fmt(r)+' Ω');
+    text('leg',fmt(rb)+' Ω');
+    text('w',fmt(p)+' W');
+    text('dbm',fmt(10*Math.log10(p)+30)+' dBm');
+    text('pdc',fmt(pdc)+' W');
+    text('eta',fmt(eta)+' %');
     text('ratio',fmt(ratio)+' ∶ 1');
     text('peak',fmt(ip)+' A');
     text('fund',fmt(ip/2)+' A');
-    for (const lang of ['en','zh']) text('max-'+lang,fmt(vmax)+' V');
+    for (const lang of ['en','zh']) {
+      text('max-'+lang,fmt(vmax)+' V');
+      text('match-'+lang,fmt(load)+' Ω → '+fmt(r)+' Ω');
+    }
     const xk = 56 + (vk/vmax)*298, xd = 56 + (vdd/vmax)*298;
     attr('line','d','M'+xk+' 28L'+xd+' 196H354');
     attr('guides','d','M'+xk+' 196V28M'+xd+' 28V196M354 28V196');
@@ -845,10 +1276,41 @@
     text('xd',354 - xd > 65 ? tick(vdd) : '');
     text('xm',tick(vmax));
   }
-  inputs.forEach(el => el.addEventListener('input',update));
-  get('reset').addEventListener('click',() => {
-    inputs.forEach(el => { el.value = el.defaultValue; });
+  function setMode(power,carry=true) {
+    if(carry && fromPower!==power && pair) {
+      const next=power?(unit==='W'?pair.p:10*Math.log10(pair.p)+30):pair.reference;
+      get(power?'power':'port').value=String(Number(next.toPrecision(13)));
+    }
+    fromPower=power;
+    get('target').hidden=!power;
+    get('given').hidden=power;
+    modes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.power===String(power)?'true':'false'));
     update();
+  }
+  modes.forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.power==='true')));
+  inputs.forEach(el => el.addEventListener('input',update));
+  get('ports').addEventListener('change',update);
+  get('unit').addEventListener('change',()=>{
+    const value=get('power').valueAsNumber;
+    const converted=unit==='W'?10*Math.log10(value)+30:10**((value-30)/10);
+    unit=get('unit').value;
+    get('power').value=Number.isFinite(converted)?String(Number(converted.toPrecision(13))):'';
+    update();
+  });
+  function preset(diff) {
+    inputs.forEach(n=>{n.value=n.defaultValue;});
+    get('ports').value=diff?'2':'1';
+    get('unit').value=unit=diff?'dBm':'W';
+    if(diff) {get('power').value='27';get('loss').value='1';}
+    setMode(true,false);
+  }
+  get('example').addEventListener('click',()=>preset(true));
+  get('reset').addEventListener('click',()=>preset(false));
+  get('to-smith').addEventListener('click',()=>{
+    if(!pair) return;
+    get('dialog').dispatchEvent(new CustomEvent('open-matching',{bubbles:true,detail:{
+      reference:Number(pair.reference.toPrecision(12)),resistance:pair.resistance,reactance:0
+    }}));
   });
   update();
 })();
@@ -856,117 +1318,609 @@
   (() => {
   const by = id => document.getElementById('sm-' + id);
   const inputs = ['f','z0','r','x'].map(by);
-  const choices = by('choices').querySelectorAll('button');
-  const svg = by('chart'), ns = 'http://www.w3.org/2000/svg';
-  const fmt = (v, digits=4) => String(Number(v.toPrecision(digits)));
-  const dual = (en, zh) => '<span class="en">'+en+'</span><span class="zh">'+zh+'</span>';
-  const node = (group, tag, attrs) => {
-    const e = document.createElementNS(ns,tag);
-    for (const [k,v] of Object.entries(attrs)) e.setAttribute(k,v);
-    by(group).append(e);
+  const modes = [...by('mode').querySelectorAll('button')];
+  const choices = [...by('choices').querySelectorAll('button')];
+  const end=by('end'), chart=by('chart'), pi=Math.PI;
+  const fmt=(n,d=5)=>String(Number(n.toPrecision(d)));
+  const dual=(en,zh)=>'<span class="en">'+en+'</span><span class="zh">'+zh+'</span>';
+  const point=(id,pt)=>{
+    by(id).setAttribute('cx',pt[0]);
+    by(id).setAttribute('cy',pt[1]);
+  };
+  const node=(id,tag,attrs)=>{
+    const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [k,v] of Object.entries(attrs)) e.setAttribute(k,v);
+    by(id).append(e);
     return e;
   };
-  // Constant resistance and reactance circles, in reflection-coefficient coordinates.
-  for (const value of [.1,.2,.3,.4,.5,.6,.8,1,1.5,2,3,4,5,10]) {
-    const major = [.2,.5,1,2,5].includes(value);
-    const attrs = {'stroke-width':major ? .8 : .45, opacity:major ? 1 : .65};
-    node('grid','circle',{cx:100*value/(1+value),r:100/(1+value),...attrs});
-    for (const s of [-1,1]) node('grid','circle',{cx:100,cy:s*100/value,r:100/value,...attrs});
-    if (major && value!==1) node('axis','text',{x:100*(value-1)/(value+1),y:-3}).textContent=value;
-    if ([.5,1,2].includes(value)) for (const s of [-1,1]) {
-      const d = 1+value*value;
-      node('axis','text',{x:110*(value*value-1)/d,y:3-s*220*value/d}).textContent=(s>0?'+j':'−j')+value;
+  for(const n of [.1,.2,.3,.4,.5,.6,.8,1,1.5,2,3,4,5,10]){
+    const major=[.2,.5,1,2,5].includes(n);
+    const attrs={'stroke-width':major?.8:.45,opacity:major?1:.65};
+    node('grid','circle',{cx:100*n/(1+n),r:100/(1+n),...attrs});
+    for(const s of [-1,1]) node('grid','circle',{cx:100,cy:s*100/n,r:100/n,...attrs});
+    if(major && n!==1) node('axis','text',{x:100*(n-1)/(n+1),y:-3}).textContent=n;
+    if([.5,1,2].includes(n)) for(const s of [-1,1]){
+      const d=1+n*n;
+      node('axis','text',{x:110*(n*n-1)/d,y:3-s*220*n/d}).textContent=(s>0?'+j':'−j')+n;
     }
   }
-  const gamma = (r,x) => {
-    const d = (1+r)**2+x*x;
-    return [100*(r*r+x*x-1)/d,-200*x/d];
+  const inv=([u,v])=>[u/(u*u+v*v),-v/(u*u+v*v)];
+  // Smith-chart coordinates are 100 times the reflection coefficient, with the vertical axis reversed.
+  const gamma=([r,x])=>{
+    const d=(1+r)**2+x*x;
+    return [100*((r-1)*(r+1)+x*x)/d,-200*x/d];
   };
-  // Increasing x and increasing b both trace clockwise arcs in SVG.
-  const arc = (start,end,a,b,c) => {
-    const radius = 100/(1+c);
-    const delta = Math.atan2(b,1+c)-Math.atan2(a,1+c);
-    return 'M'+start+' A'+radius+' '+radius+' 0 '+Number(Math.abs(delta)>Math.PI/2)+' '+Number(delta>0)+' '+end;
+  const arc=(p,q,r,a)=>'M'+p+' A'+r+' '+r+' 0 '+Number(Math.abs(a)>pi)+' '+Number(a>0)+' '+q;
+  const sub=(x,y)=>Math.abs(x-y)<=8*Number.EPSILON*Math.max(Math.abs(x),Math.abs(y))?0:x-y;
+  const moduloPi=t=>{
+    const v=t-pi*Math.floor(t/pi);
+    return v<1e-14 || pi-v<1e-14 ? 0 : v;
   };
-  function component(series,value,w) {
-    if (value===0) return '—';
-    const L = series ? value>0 : value<0;
-    const n = (series === L ? Math.abs(value) : 1/Math.abs(value))/w;
-    const exponent = Math.min(3, Math.max(-6, Math.floor(Math.log10(n)/3)));
-    const prefix = ['a','f','p','n','µ','m','','k','M','G'][exponent+6];
-    return (L?'L ':'C ')+fmt(n/10**(3*exponent))+' '+prefix+(L?'H':'F');
+  function component(series,v,w){
+    if(!v) return '—';
+    const inductor=series?v>0:v<0;
+    const n=(series===inductor?Math.abs(v):1/Math.abs(v))/w;
+    const e=Math.min(3,Math.max(-6,Math.floor(Math.log10(n)/3)));
+    const prefix=['a','f','p','n','µ','m','','k','M','G'][e+6];
+    return (inductor?'L ':'C ')+fmt(n/10**(3*e))+' '+prefix+(inductor?'H':'F');
   }
-  let sign=1;
-  function render() {
-    const [f,z0,R,X] = inputs.map(input=>input.valueAsNumber);
-    const r=R/z0,x=X/z0,w=2*Math.PI*f*1e9;
-    const valid = f>0 && z0>0 && r>0 && [r,x,w].every(Number.isFinite) &&
-      Math.hypot(r,x)<1e5 && r>1e-8 && w>1e-12 && w<1e24 && z0>1e-12 && z0<1e12;
-    by('data').hidden = !valid;
-    by('error').hidden = valid;
-    by('path').style.display = valid ? '' : 'none';
-    by('choices').hidden = !valid || (r===1 && x===0);
-    if (!valid) return;
-    choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===0?sign===1:sign===-1)));
-    const seriesFirst = r<1;
-    const load=gamma(r,x), center=[0,0];
-    let middle,first,second;
-    if (seriesFirst) {
-      const u=sign*Math.sqrt(r*(1-r));
-      first=Math.abs(u-x)<=8*Number.EPSILON*Math.max(Math.abs(u),Math.abs(x)) ? 0 : (u-x)*z0;
-      second=u/r/z0;
-      middle=gamma(r,u);
-      by('a').setAttribute('d',arc(load,middle,x,u,r));
-      by('b').setAttribute('d',arc(middle,center,-u/r,0,1));
-    } else {
-      const g=r/(r*r+x*x), b=-x/(r*r+x*x);
-      // Evaluate sqrt(g*(1-g)) without subtracting nearly equal numbers at r = 1.
-      const v=sign*Math.sqrt(r*(r*(r-1)+x*x))/(r*r+x*x);
-      first=Math.abs(v-b)<=8*Number.EPSILON*Math.max(Math.abs(v),Math.abs(b)) ? 0 : (v-b)/z0;
-      second=v/g*z0;
-      middle=gamma(1,-v/g);
-      by('a').setAttribute('d',arc(load,middle,b,v,g));
-      by('b').setAttribute('d',arc(middle,center,-v/g,0,1));
-    }
-    for (const [id,pt] of [['start',load],['mid',middle]]) {
-      by(id).setAttribute('cx',pt[0]); by(id).setAttribute('cy',pt[1]);
-    }
-    const series=dual('Series','串联'), shunt=dual('Shunt','并联');
-    by('order').innerHTML = r===1 && x===0 ? dual('Already matched','负载已匹配') :
-      dual('Load → source','负载 → 源端');
-    by('first').innerHTML='1 · '+(seriesFirst?series:shunt);
-    by('second').innerHTML='2 · '+(seriesFirst?shunt:series);
-    by('v1').textContent=component(seriesFirst,first,w);
-    by('v2').textContent=component(!seriesFirst,second,w);
-    const mag=Math.hypot(...load)/100;
-    const phase=Math.atan2(-load[1],load[0])*180/Math.PI;
-    by('gamma').textContent=mag ? (mag>.99994?'≈1':fmt(mag))+' ∠ '+fmt(phase)+'°':'0';
-    by('vswr').textContent=fmt((1+mag)**2*((1+r)**2+x*x)/(4*r));
+  function lengthText(angle,f,vf){
+    if(angle===null) return '—';
+    const turns=angle/(2*pi);
+    const len=vf===null?fmt(turns)+' λg':fmt(turns*299.792458*vf/f)+' mm';
+    return fmt(angle*180/pi,7)+'°<small>'+len+'</small>';
   }
-  inputs.forEach(input=>input.addEventListener('input',render));
-  choices.forEach((button,i)=>button.addEventListener('click',()=>{sign=i===0?1:-1;render();}));
-  by('reset').addEventListener('click',()=>{
-    inputs.forEach(input=>input.value=input.defaultValue); sign=1; render();
-  });
-  function pick(e) {
-    const z0=by('z0').valueAsNumber;
-    if (!(z0>0)) return;
-    const s=svg.createSVGPoint();
-    s.x=e.clientX; s.y=e.clientY;
-    const p=s.matrixTransform(svg.getScreenCTM().inverse());
-    const snap=Math.hypot(p.x,p.y)<2;
-    const a=snap?0:p.x/100, b=snap?0:-p.y/100, d=(1-a)**2+b*b;
-    if (a*a+b*b>=1) return;
-    by('r').value=fmt(z0*(1-a*a-b*b)/d,6);
-    by('x').value=fmt(z0*(2*b)/d,6);
+  let mode='l',sign=1;
+  // Input at left. Numbering and colors run from the load back toward the source.
+  function drawCircuit(steps,matched){
+    const canvas=by('circuit'),colors=['var(--accent)','var(--curve-2)','var(--curve-3)'];
+    canvas.replaceChildren();
+    canvas.style.display='';
+    const path=(d,stroke='currentColor',extra={})=>node('circuit','path',{d,stroke,...extra});
+    const dot=(cx,cy)=>node('circuit','circle',{cx,cy,r:2.6,fill:'currentColor',stroke:'none'});
+    const label=(x,y,txt,color='currentColor')=>{
+      node('circuit','text',{x,y,'text-anchor':'middle',fill:color,stroke:'none'}).textContent=txt;
+    };
+    const stub=mode==='stub'&&!matched;
+    const t=stub?16:28,b=stub?54:88,m=(t+b)/2;
+    dot(37,t);dot(37,b);
+    label(24,m+5,'Z₀');label(352,m+5,'ZL');
+    path('M326 '+t+'V'+(m-12)+'h-8v24h16v-24h-8M326 '+(m+12)+'V'+b);
+    if(mode==='stub' && matched){path('M37 28H326M37 88H326');return;}
+    if(stub){
+      path('M37 16H91M37 54H105M254 16H326M254 54H326');
+      path('M91 16H254M105 54H254',colors[0]);
+      label(197,40,'1 · θ',colors[0]);
+      const branch='M91 16V48a6 6 0 0 0 0 12V92M105 54V92'+(end.value==='short'?'H91':'');
+      path(branch,'var(--bg-alt)',{'stroke-width':5});
+      path(branch,colors[1]);
+      dot(91,16);dot(105,54);
+      label(144,83,'2 · φ',colors[1]);
+      label(232,83,end.value==='short'?'Z = 0':'Z → ∞');
+      return;
+    }
+    path('M37 28H153M207 28H326M37 88H326');
+    const seriesIndex=steps.findIndex(s=>s.series);
+    if(steps[seriesIndex].value==='—')path('M153 28H207');
+    steps.forEach(({series,value},i)=>{
+      if(value==='—')return;
+      const x=series?180:(i<seriesIndex?264:96),y=series?28:58;
+      const cap=value.startsWith('C');
+      const symbol=cap?'M-27 0H-4M-4 -11V11M4 -11V11M4 0H27':
+        'M-27 0H-20'+('a5 6 0 0 1 10 0').repeat(4)+'H27';
+      path(symbol,colors[i],{transform:'translate('+x+','+y+') rotate('+(series?0:90)+')','stroke-width':2});
+      if(!series){dot(x,28);dot(x,88);path('M'+x+' 28v3M'+x+' 85v3');}
+      label(x,series?15:17,(i+1)+' · '+value[0],colors[i]);
+    });
+  }
+  function setMode(id){
+    mode=id;
+    sign=1;
+    modes.forEach(m=>m.setAttribute('aria-pressed',String(m.dataset.mode===id)));
+    document.querySelectorAll('[data-sm]').forEach(e=>{e.hidden=e.dataset.sm!==id;});
+    by('components').hidden=id==='stub';
     render();
   }
-  svg.addEventListener('pointerdown',e=>{
-    if (e.isPrimary && e.button===0) { svg.setPointerCapture(e.pointerId); pick(e); }
+  function render(){
+    const [f,z0,R,X]=inputs.map(el=>el.valueAsNumber);
+    const r=R/z0,x=X/z0,w=2*pi*f*1e9;
+    const isPi=mode==='pi', stub=mode==='stub';
+    const matched=r===1 && x===0;
+    const bad=(en,zh)=>{
+      by('data').hidden=by('choices').hidden=true;
+      by('circuit').style.display='none';
+      by('path').style.display='none';
+      by('error').innerHTML=dual(en,zh);
+      by('error').hidden=false;
+      by('check').textContent='';
+    };
+    by('bound').textContent='';
+    by('rv').placeholder='';
+    if(!(f>0 && z0>0 && r>0 && [r,x,w].every(Number.isFinite)))
+      return bad('Use positive f, Z₀ and R and a finite X.','频率、Z₀、R 需为正，X 须为有限数。');
+    if(!(r>1e-8 && Math.hypot(r,x)<1e5 && w>1e-12 && w<1e24 && z0>1e-12 && z0<1e12))
+      return bad('Extreme input. Check the units and impedance scale.','数值超出计算范围，请核对单位及阻抗量级。');
+    const load=gamma([r,x]), mag=Math.hypot(...load)/100;
+    const phase=Math.atan2(-load[1],load[0]);
+    const [g,b]=inv([r,x]);
+    let z=[r,x];
+    const steps=[];
+    const apply=(series,v,label,value)=>{
+      // Propagate each unrounded element independently to check the input impedance.
+      const [c,a]=series?z:inv(z);
+      const next=series?[c,a+v]:inv([c,a+v]);
+      const p=gamma(z),q=gamma(next);
+      const delta=2*(Math.atan2(a+v,1+c)-Math.atan2(a,1+c));
+      const val=series?v*z0:v/z0;
+      steps.push({d:arc(p,q,100/(1+c),delta),q,series,
+        label:label||(series?dual('Series','串联'):dual('Shunt','并联')),
+        value:value||component(series,val,w)});
+      z=next;
+    };
+    if(mode==='l'){
+      if(r<1){
+        const u=sign*Math.sqrt(r*(1-r));
+        apply(true,sub(u,x));
+        apply(false,u/r);
+      } else {
+        const v=sign*Math.sqrt(r*(r*(r-1)+x*x))/(r*r+x*x);
+        apply(false,sub(v,b));
+        apply(true,v/g);
+      }
+    } else if(isPi){
+      const limit=Math.min(1,1/g)*z0;
+      const entry=by('rv');
+      const rv=entry.value==='' && !entry.validity.badInput ? limit/2 : entry.valueAsNumber;
+      by('bound').textContent='0 < Rᵥ < '+fmt(limit,8)+' Ω';
+      entry.placeholder=fmt(limit/2,7);
+      if(!(rv>0 && rv<limit))
+        return bad('Use 0 < Rᵥ < min(Z₀, Rₚ) or clear the field.','须满足 0 < Rᵥ < min(Z₀, Rₚ)，也可清空该项。');
+      const a=rv/z0;
+      if(a<1e-10) return bad('Rᵥ is too small for stable computation.','Rᵥ 太小，无法稳定计算。');
+      const q1=Math.sqrt(Math.max(0,1/g/a-1)), q2=Math.sqrt(1/a-1);
+      apply(false,sub(sign*g*q1,b));
+      apply(true,sign*a*(q1+q2));
+      apply(false,sign*q2);
+      by('used-rv').textContent=fmt(rv,7)+' Ω';
+    } else {
+      const vf=by('vf').value==='' && !by('vf').validity.badInput ? null : by('vf').valueAsNumber;
+      if(vf!==null && !(vf>0 && vf<=1))
+        return bad('Use 0 < vₚ/c ≤ 1 or leave blank.','相速度比须大于 0 且不超过 1，也可留空。');
+      const open=end.value==='open';
+      // At normalized y = 1+jB, |Γ|² = B²/(4+B²). Two crossings per half wavelength.
+      const B=sign*Math.hypot(r-1,x)/Math.sqrt(r);
+      const theta=matched?0:moduloPi((phase-Math.atan2(-2*B,-B*B))/2);
+      const phi=matched?null:open?moduloPi(Math.atan(-B)):Math.atan2(1,B);
+      // Reconstruct the admittance from the physical line, independent of the target B.
+      const c=Math.cos(theta),s=Math.sin(theta),d=(r*c)**2+(x*c+s)**2;
+      z=inv([r/d,(r*r*s*c-(c-x*s)*(x*c+s))/d]);
+      const q=gamma(z);
+      steps.push({q,d:arc(load,q,mag*100,2*theta),label:dual('Main line','主线'),
+        value:lengthText(matched?null:theta,f,vf)});
+      const susceptance=matched?0:open?Math.tan(phi):-1/Math.tan(phi);
+      apply(false,susceptance,open?dual('Open stub','开路支节'):dual('Shorted stub','短路支节'),lengthText(phi,f,vf));
+    }
+    const residual=Math.hypot(...gamma(z))/100;
+    if(!(residual<1e-6) || steps.some(s=>/NaN|Infinity/.test(s.d+s.value)))
+      return bad('The numerical check failed. Use a less extreme transformation.','数值回代未通过，请减小变换比或核对单位。');
+    by('data').hidden=false;
+    by('path').style.display='';
+    by('error').hidden=true;
+    by('choices').hidden=matched && !isPi;
+    choices.forEach((m,i)=>m.setAttribute('aria-pressed',String(i===0?sign===1:sign===-1)));
+    by('order').innerHTML=matched && !isPi?dual('Already matched','负载已匹配'):dual('Load → source','负载 → 源端');
+    by('c').setAttribute('d','');
+    by('mid2').style.display=isPi?'':'none';
+    point('start',load);
+    steps.forEach(({d,q,label,value},i)=>{
+      by(['a','b','c'][i]).setAttribute('d',d);
+      if(i<steps.length-1) point(i?'mid2':'mid',q);
+      by(['first','second','third'][i]).innerHTML=String(i+1)+' · '+label;
+      by('v'+(i+1)).innerHTML=value;
+    });
+    by('gamma').textContent=mag ? (mag>.99994?'≈1':fmt(mag,4))+' ∠ '+fmt(phase*180/pi,4)+'°':'0';
+    by('vswr').textContent=fmt((1+mag)**2*((1+r)**2+x*x)/(4*r));
+    const j=Math.abs(z[1])<1e-12?0:z[1];
+    drawCircuit(steps,matched);
+    by('check').textContent='Zᵢₙ ≈ '+fmt(z[0]*z0,7)+(j?(j>0?' + j':' − j')+fmt(Math.abs(j)*z0,3):'')+' Ω · |Γᵢₙ| '+
+      (residual<1e-10?'< 10⁻¹⁰':'= '+fmt(residual,3));
+  }
+  [...inputs,by('rv'),by('vf')].forEach(input=>input.addEventListener('input',render));
+  end.addEventListener('change',render);
+  modes.forEach(m=>m.addEventListener('click',()=>setMode(m.dataset.mode)));
+  choices.forEach((m,i)=>m.addEventListener('click',()=>{sign=i===0?1:-1;render();}));
+  by('reset').addEventListener('click',()=>{
+    [...inputs,by('rv'),by('vf')].forEach(input=>input.value=input.defaultValue);
+    end.value='open'; sign=1; render();
   });
-  svg.addEventListener('pointermove',e=>{if(svg.hasPointerCapture(e.pointerId))pick(e);});
-  render();
+  function pick(e){
+    const z0=by('z0').valueAsNumber;
+    if(!(z0>0)) return;
+    const s=chart.createSVGPoint();
+    s.x=e.clientX; s.y=e.clientY;
+    const p=s.matrixTransform(chart.getScreenCTM().inverse());
+    const snap=Math.hypot(p.x,p.y)<2;
+    const a=snap?0:p.x/100, b=snap?0:-p.y/100, d=(1-a)**2+b*b;
+    if(a*a+b*b>=1) return;
+    by('r').value=snap?String(z0):fmt(z0*(1-a*a-b*b)/d,7);
+    by('x').value=fmt(z0*(2*b)/d,7);
+    render();
+  }
+  chart.addEventListener('pointerdown',e=>{
+    if(e.isPrimary && e.button===0){chart.setPointerCapture(e.pointerId);pick(e);}
+  });
+  chart.addEventListener('pointermove',e=>{if(chart.hasPointerCapture(e.pointerId))pick(e);});
+  function localize(){
+    const zh=document.documentElement.lang.startsWith('zh');
+    end.options[0].text=zh?'开路':'Open';
+    end.options[1].text=zh?'短路':'Short';
+    by('mode').setAttribute('aria-label',zh?'匹配网络':'Matching network');
+    by('circuit').setAttribute('aria-label',zh?'匹配网络，左侧为源端，右侧为负载':'Network from source (left) to load (right)');
+  }
+  new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  document.getElementById('smith-dialog')?.addEventListener('rf-match',e=>{
+    const {reference,resistance,reactance}=e.detail||{};
+    if(![reference,resistance,reactance].every(Number.isFinite)) return;
+    by('z0').value=reference; by('r').value=resistance; by('x').value=reactance;
+    setMode('l');
+  });
+  localize(); setMode('l');
 })();
+
+  (() => {
+  const get = key => document.getElementById('un-' + key);
+  const keys = ['dbm','w','mw','dbuv','vrms','mvrms','vpk','vpp','ma'];
+  const presets = get('presets').querySelectorAll('button');
+  let source = 'dbm';
+  function convert(r,v) {
+    const logarithmic = source === 'dbm' || source === 'dbuv';
+    if (!(r > 0) || !Number.isFinite(r) || !Number.isFinite(v) || (!logarithmic && v < 0)) return null;
+    const zero = !logarithmic && v === 0;
+    const powerInput = ['dbm','w','mw'].includes(source);
+    let w, vrms;
+    if (powerInput) {
+      w = source === 'dbm' ? 10**((v-30)/10) : source === 'mw' ? v/1000 : v;
+      vrms = Math.sqrt(w) * Math.sqrt(r);
+    } else {
+      if (source === 'dbuv') vrms = 10**((v-120)/20);
+      if (source === 'vrms') vrms = v;
+      if (source === 'mvrms') vrms = v/1000;
+      if (source === 'vpk') vrms = v/Math.SQRT2;
+      if (source === 'vpp') vrms = v/(2*Math.SQRT2);
+      if (source === 'ma') vrms = (v/1000)*r;
+      w = (vrms / Math.sqrt(r))**2;
+    }
+    const data = {w,mw:w*1000,vrms,mvrms:vrms*1000,vpk:vrms*Math.SQRT2,vpp:2*vrms*Math.SQRT2,ma:(vrms/r)*1000};
+    if (!zero && Object.values(data).some(n => !Number.isFinite(n) || n <= 0)) return null;
+    data.dbm = 10*Math.log10(w)+30;
+    data.dbuv = 20*Math.log10(vrms)+120;
+    return data;
+  }
+  function update() {
+    const r = get('r').valueAsNumber;
+    const values = convert(r,get(source).valueAsNumber);
+    presets.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.ohms) === r)));
+    get('error').hidden = !!values;
+    get('zero').hidden = !values || values.w !== 0;
+    for (const key of keys) {
+      const field = get(key);
+      field.parentElement.classList.toggle('un-source',source === key);
+      field.placeholder = '';
+      if (key === source) continue;
+      if (!values || values[key] === -Infinity) {
+        field.value = '';
+        if (values) field.placeholder = '−∞';
+      } else {
+        const n = values[key];
+        field.value = (key==='dbm' || key==='dbuv') && Math.abs(n)<1e-12 ? '0' : String(Number(n.toPrecision(8)));
+      }
+    }
+  }
+  keys.forEach(key => get(key).addEventListener('input', () => { source = key; update(); }));
+  get('r').addEventListener('input',update);
+  presets.forEach(b => b.addEventListener('click', () => { get('r').value = b.dataset.ohms; update(); }));
+  get('reset').addEventListener('click', () => {
+    source = 'dbm';
+    get('r').value=get('r').defaultValue;
+    get('dbm').value=get('dbm').defaultValue;
+    update();
+  });
+  update();
+})();
+
+  (() => {
+  const get = key => document.getElementById('mm-' + key);
+  const keys = ['g','vswr','rl','ml','ref','acc'];
+  const loads = ['z0','r','x'];
+  let loadMode = false, source = 'rl', raw = '10';
+  const fmt = n => String(Number(n.toPrecision(8)));
+  // The logarithm of the complementary power fraction, stable close to either endpoint.
+  const complement = x => x < -Math.LN2 ? Math.log1p(-Math.exp(x)) : Math.log(-Math.expm1(x));
+  const logPercent = x => x > 50 ? Math.log1p((x-100)/100) : Math.log(x/100);
+  function convert() {
+    let reflected, accepted, phase;
+    if (loadMode) {
+      const [z0,R,X] = loads.map(key=>get(key).valueAsNumber);
+      if (!(z0>0 && R>=0) || ![z0,R,X].every(Number.isFinite)) return 'zbounds';
+      const scale = Math.max(z0,R,Math.abs(X));
+      const z=z0/scale, r=R/scale, x=X/scale;
+      const d=Math.hypot(r+z,x), diff=(R-z0)/scale, n=Math.hypot(diff,x);
+      if (z===0 || (R>0 && r===0) || (n===0 && (R!==z0 || X!==0))) return 'limit';
+      if (n/d < Math.SQRT1_2) reflected = 2*Math.log(n/d);
+      else accepted = Math.log(4)+Math.log(r)+Math.log(z)-2*Math.log(d);
+      phase = n===0 ? '—' : fmt(Math.atan2(2*z*x,diff*(r+z)+x*x)*180/Math.PI)+'°';
+    } else {
+      const v = get(source).valueAsNumber;
+      if (!Number.isFinite(v) || !get(source).validity.valid) return 'bounds';
+      switch (source) {
+        case 'g': reflected = 2*Math.log(v); break;
+        case 'vswr': reflected = 2*(v<2 ? Math.log((v-1)/(v+1)) : Math.log1p(-2/(v+1))); break;
+        case 'rl': reflected = -v*(Math.LN10/10); break;
+        case 'ml': accepted = -v*(Math.LN10/10); break;
+        case 'ref': reflected = logPercent(v); break;
+        case 'acc': accepted = logPercent(v); break;
+      }
+    }
+    if (reflected===undefined) reflected = complement(accepted);
+    if (accepted===undefined) accepted = complement(reflected);
+    const g=Math.exp(reflected/2), s=(1+g)**2/Math.exp(accepted);
+    const data = {g,vswr:s,rl:-reflected*(10/Math.LN10),ml:-accepted*(10/Math.LN10),
+      ref:100*Math.exp(reflected),acc:100*Math.exp(accepted),phase};
+    if (keys.some(k=>Number.isNaN(data[k])) ||
+        (Number.isFinite(accepted) && !Number.isFinite(s)) ||
+        (Number.isFinite(reflected) && data.ref===0) ||
+        (Number.isFinite(accepted) && data.acc===0)) return 'limit';
+    return data;
+  }
+  function update() {
+    const data=convert(), valid=typeof data!=='string';
+    get('scalar').setAttribute('aria-pressed',String(!loadMode));
+    get('load').setAttribute('aria-pressed',String(loadMode));
+    get('hint').hidden=loadMode;
+    get('zdata').hidden=!loadMode;
+    get('to-smith').hidden=!loadMode || !valid || !(get('r').valueAsNumber>0);
+    get('phase').hidden=!valid;
+    get('bar').hidden=!valid;
+    get('error').hidden=valid;
+    for (const k of ['bounds','zbounds','limit']) get(k).hidden=data!==k;
+    for (const k of keys) {
+      const field=get(k), editing=!loadMode && k===source;
+      field.readOnly=loadMode;
+      field.placeholder='';
+      field.parentElement.classList.toggle('mm-source',editing);
+      if (editing) continue;
+      field.value=valid && Number.isFinite(data[k]) ? fmt(data[k]) : '';
+      if (valid && data[k]===Infinity) field.placeholder='∞';
+    }
+    if (valid) {
+      if (loadMode) get('angle').textContent=data.phase;
+      get('reflected').style.width=data.ref+'%';
+      get('pct-r').textContent=fmt(data.ref)+'%';
+      get('pct-a').textContent=fmt(data.acc)+'%';
+    }
+  }
+  keys.forEach(key=>get(key).addEventListener('input',() => {
+    source=key;
+    raw=get(key).value;
+    update();
+  }));
+  loads.forEach(key=>get(key).addEventListener('input',update));
+  function mode(useLoad) {
+    loadMode=useLoad;
+    if (!useLoad) {
+      get(source).readOnly=false;
+      get(source).value=raw;
+    }
+    update();
+  }
+  get('scalar').addEventListener('click',()=>mode(false));
+  get('load').addEventListener('click',()=>mode(true));
+  get('to-smith').addEventListener('click',()=>{
+    if(get('to-smith').hidden) return;
+    const [reference,resistance,reactance]=loads.map(key=>get(key).valueAsNumber);
+    get('to-smith').dispatchEvent(new CustomEvent('open-matching',{
+      bubbles:true,detail:{reference,resistance,reactance}
+    }));
+  });
+  get('reset').addEventListener('click',() => {
+    source='rl';
+    raw=get('rl').defaultValue;
+    loads.forEach(key=>get(key).value=get(key).defaultValue);
+    mode(loadMode);
+  });
+  update();
+})();
+
+  (() => {
+  const by = key => document.getElementById('fr-' + key);
+  const stages = by('stages'), db = Math.LN10 / 10;
+  const format = v => String(Number(v.toPrecision(6)));
+  const fields = row => row.querySelectorAll('input');
+  const show = (key, value, unit = '') => { by(key).textContent = format(value) + unit; };
+  function update() {
+    let gain = 0, excess = 0, valid = true;
+    const rows = [...stages.children];
+    const terms = rows.map(row => {
+      const [g, nf] = [...fields(row)].map(el => el.valueAsNumber);
+      const term = nf === 0 ? 0 : Math.expm1(nf * db) * Math.exp(-gain * db);
+      if (!(nf >= 0) || (nf > 0 && !(term > 0))) valid = false;
+      gain += g;
+      excess += term;
+      return term;
+    });
+    valid = valid && Number.isFinite(gain) && Number.isFinite(290 * excess);
+    by('error').hidden = valid;
+    by('results').hidden = !valid;
+    rows.forEach((row, index) => {
+      const share = valid && excess > 0 ? 100 * (terms[index] / excess) : null;
+      row.querySelector('i').style.width = (share || 0) + '%';
+      row.querySelector('.fr-value').textContent = share === null ? '—' :
+        (share > 0 && share < 0.1 ? '<0.1' : share.toFixed(1)) + '%';
+    });
+    if (!valid) return;
+    show('gain', gain, ' dB');
+    show('nf', Math.log1p(excess) / db, ' dB');
+    show('factor', 1 + excess);
+    show('temp', 290 * excess, ' K');
+  }
+  function labelStages() {
+    const zh = document.documentElement.lang.startsWith('zh');
+    [...stages.children].forEach((row, i) => {
+      const index = i + 1;
+      row.querySelector('.fr-num').textContent = index;
+      const [gain, nf] = fields(row);
+      gain.setAttribute('aria-label', zh ? '第 ' + index + ' 级增益 (dB)' : 'Stage ' + index + ' gain (dB)');
+      nf.setAttribute('aria-label', zh ? '第 ' + index + ' 级噪声系数 (dB)' : 'Stage ' + index + ' NF (dB)');
+      const remove = row.querySelector('button');
+      remove.setAttribute('aria-label',zh ? '删除第 ' + index + ' 级' : 'Remove stage ' + index);
+      remove.disabled = stages.children.length === 1;
+    });
+  }
+  function append(gain, nf) {
+    const row = document.createElement('div');
+    row.className = 'fields fr-stage';
+    row.innerHTML = '<span class="fr-num" lang="en"></span>' +
+      '<input class="fr-gain" type="number" lang="en" step="any" required>' +
+      '<input class="fr-nf" type="number" lang="en" step="any" min="0" required>' +
+      '<div class="fr-share"><span class="fr-mobile"><span class="en">Share</span><span class="zh">占比</span></span>' +
+      '<span class="fr-track" aria-hidden="true"><i></i></span><span class="fr-value" lang="en"></span></div>' +
+      '<button type="button" class="fr-remove">−</button>';
+    const inputs = fields(row);
+    inputs[0].value = gain;
+    inputs[1].value = nf;
+    row.querySelector('button').addEventListener('click', () => {
+      const neighbor = row.nextElementSibling || row.previousElementSibling;
+      if (!neighbor) return;
+      row.remove();
+      labelStages();
+      update();
+      fields(neighbor)[0].focus();
+    });
+    stages.append(row);
+    return inputs[0];
+  }
+  function reset() {
+    stages.replaceChildren();
+    append(-1,1);
+    append(20,2);
+    append(10,6);
+    labelStages();
+    update();
+  }
+  stages.addEventListener('input',update);
+  by('add').addEventListener('click', () => {
+    const field = append(0,0);
+    labelStages();
+    update();
+    field.focus();
+    field.select();
+  });
+  by('reset').addEventListener('click',reset);
+  new MutationObserver(labelStages).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  reset();
+})();
+
+  (() => {
+  const by = key => document.getElementById('lb-' + key);
+  const inputs = ['f','d','tx','sens','gt','gr','lt','loss'].map(by);
+  const scales = [by('fu'), by('du')];
+  let units = scales.map(select => Number(select.value));
+  const fmt = n => String(Number(n.toPrecision(6)));
+  const tick = n => Math.abs(n) < 10000 ? String(Number(n.toFixed(1))) : n.toExponential(0);
+  function update() {
+    const [f,d,pt,sensitivity,gt,gr,lt,other] = inputs.map(el => el.valueAsNumber);
+    const hz = f * units[0], m = d * units[1];
+    const lambda = 299792458 / hz;
+    const fspl = 20 * (Math.log10(4*Math.PI) + Math.log10(m) - Math.log10(lambda));
+    const eirp = pt + gt - lt;
+    const pr = eirp + gr - fspl - other;
+    const margin = pr - sensitivity;
+    const top = Math.max(pr + 20,sensitivity) + 4, bottom = Math.min(pr - 20,sensitivity) - 4;
+    const valid = hz > 0 && m > 0 && lt >= 0 && other >= 0 &&
+      [hz,m,lambda,fspl,eirp,pr,margin,top-bottom].every(Number.isFinite) && top > bottom;
+    by('error').hidden = valid;
+    by('plot').hidden = by('results').hidden = !valid;
+    const suspect = valid && (m <= lambda || pr > pt);
+    by('flag').hidden = !suspect;
+    if (!valid) return;
+    for (const [key,v,unit] of [['fspl',fspl,'dB'],['eirp',eirp,'dBm'],['rx',pr,'dBm'],['margin',margin,'dB']]) {
+      by(key).textContent = fmt(v) + ' ' + unit;
+    }
+    by('margin').classList.toggle('lb-met',margin >= 0 && !suspect);
+    const y = p => 26 + (top - p) / (top - bottom) * 185;
+    by('curve').setAttribute('d','M64 ' + y(pr+20) + 'L352 ' + y(pr-20));
+    by('threshold').setAttribute('d','M64 ' + y(sensitivity) + 'H352');
+    by('dot').setAttribute('cy',y(pr));
+    by('yhi').textContent = tick(top);
+    by('ymid').textContent = tick(top/2+bottom/2);
+    by('ylo').textContent = tick(bottom);
+    const distanceUnit = scales[1].selectedOptions[0].text;
+    for (const [key,n,relative] of [['near',d/10,'0.1d'],['center',d,'d'],['far',d*10,'10d']]) {
+      const label=n>0 && Number.isFinite(n) ? Number(n.toPrecision(4))+' '+distanceUnit : relative;
+      by(key).textContent=label;
+      by(key).setAttribute('x',key==='far'?Math.min(352,376-4.5*label.length):key==='center'?208:64);
+    }
+  }
+  inputs.forEach(el => el.addEventListener('input',update));
+  scales.forEach((select,i) => select.addEventListener('change', () => {
+    // Preserve the physical quantity when switching units.
+    const value = inputs[i].valueAsNumber, next = Number(select.value);
+    if (Number.isFinite(value)) inputs[i].value = String(Number((value * units[i] / next).toPrecision(14)));
+    units[i] = next;
+    update();
+  }));
+  by('reset').addEventListener('click', () => {
+    inputs.forEach(el => { el.value = el.defaultValue; });
+    scales.forEach(el => { el.selectedIndex = 1; });
+    units = scales.map(select => Number(select.value));
+    update();
+  });
+  update();
+})();
+
+  (() => {
+    // Animate only on entry. Content stays readable with scripting or motion disabled.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(items => {
+        for (const {target,isIntersecting} of items) {
+          if (!isIntersecting) continue;
+          target.classList.add('enter');
+          target.addEventListener('animationend',() => target.classList.remove('enter'),{once:true});
+          observer.unobserve(target);
+        }
+      }, {rootMargin:'0px 0px -8px 0px'});
+      document.querySelectorAll('.reveal').forEach(node => {
+        if (node.getBoundingClientRect().top >= innerHeight - 8) observer.observe(node);
+      });
+    }
+    // Transfer impedance in memory only. The chart retains its own design frequency.
+    document.addEventListener('open-matching',event=>{
+      const chart=document.getElementById('smith-dialog');
+      const origin=event.target.closest('dialog[open]');
+      if(!origin || origin===chart) return;
+      origin.close();
+      chart.dispatchEvent(new CustomEvent('rf-match',{detail:event.detail}));
+      document.querySelector('button[aria-controls="smith-dialog"]').click();
+    });
+    for (const button of document.querySelectorAll('.tool-card button')) {
+      const dialog = document.getElementById(button.getAttribute('aria-controls'));
+      const close = dialog.querySelector('.close-dialog');
+      button.addEventListener('click',() => {
+        dialog.showModal();
+        dialog.scrollTop = 0;
+        close.focus({preventScroll:true});
+      });
+      close.addEventListener('click',() => dialog.close());
+      dialog.addEventListener('click',event => {
+        if (event.target !== dialog) return;
+        const box = dialog.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+      });
+      dialog.addEventListener('close',() => {
+        if(!document.querySelector('dialog[open]')) button.focus({preventScroll:true});
+      });
+    }
+  })();
   </script>
 </body>
 </html>
