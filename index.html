@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Qin Dong · RF &amp; Millimeter-Wave Circuit Design</title>
+  <meta name="description" content="Qin Dong (董勤), PhD candidate at the National University of Singapore. Millimeter-wave and sub-terahertz power amplifiers and AI-assisted RF design.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect rx='10' width='40' height='40' fill='%230071E3'/%3E%3Cpath d='M4 20H9C13 20 13 6 17 6S21 34 25 34S29 20 33 20H36' fill='none' stroke='white' stroke-width='2.8'/%3E%3C/svg%3E">
+  <script>
+    // Follow the device until the visitor explicitly chooses a theme.
+    const deviceTheme = matchMedia('(prefers-color-scheme: dark)');
+    let selectedTheme;
+    try {
+      selectedTheme = localStorage.getItem('qd-theme');
+      if (localStorage.getItem('qd-language') === 'zh-CN') document.documentElement.lang = 'zh-CN';
+    } catch {}
+    if (['light','dark'].includes(selectedTheme)) document.documentElement.dataset.theme = selectedTheme;
+    const darkMode = () => selectedTheme === 'dark' || (selectedTheme !== 'light' && deviceTheme.matches);
+  </script>
+  <style>
+    :root {
+      color-scheme:light;
+      --bg:#FFFFFF;
+      --bg-alt:#F5F5F7;
+      --text:#1D1D1F;
+      --text-secondary:#6E6E73;
+      --text-tertiary:#86868B;
+      --border:#D2D2D7;
+      --accent:#0071E3;
+      --accent-hover:#0077ED;
+      --success:#34C759;
+      --warning:#FF9F0A;
+      --curve-2:#5E5CE6;
+      --curve-3:#30B0C7;
+      --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+      --mono:"SF Mono","JetBrains Mono",Menlo,monospace;
+      --radius:18px;
+      --nav-bg:rgba(255,255,255,.82);
+    }
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme:dark;
+        --bg:#000000;
+        --bg-alt:#161617;
+        --text:#F5F5F7;
+        --text-secondary:#A1A1A6;
+        --text-tertiary:#86868B;
+        --border:#424245;
+        --accent:#2997FF;
+        --accent-hover:#47A6FF;
+        --success:#30D158;
+        --warning:#FFD60A;
+        --nav-bg:rgba(0,0,0,.78);
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme:dark;
+      --bg:#000000;
+      --bg-alt:#161617;
+      --text:#F5F5F7;
+      --text-secondary:#A1A1A6;
+      --text-tertiary:#86868B;
+      --border:#424245;
+      --accent:#2997FF;
+      --accent-hover:#47A6FF;
+      --success:#30D158;
+      --warning:#FFD60A;
+      --nav-bg:rgba(0,0,0,.78);
+    }
+    * { box-sizing:border-box }
+    html { scroll-padding-top:48px; scroll-behavior:smooth }
+    body { margin:0; padding-top:48px; font:17px/1.5 var(--sans); background:var(--bg); color:var(--text);
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility }
+    html[lang=en] .zh,html[lang=zh-CN] .en,[hidden] { display:none!important }
+    a { color:inherit; text-decoration:none }
+    button { background:none; border:0; padding:0; font:inherit; color:inherit; cursor:pointer }
+    a,button,summary { -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+    a:hover,button:hover { color:var(--accent-hover) }
+    :focus-visible { outline:3px solid var(--accent); outline-offset:4px }
+    ::selection { background:var(--accent); color:white }
+    h1,h2,h3,p,figure,dl,dd { margin:0 }
+    h1,h2,h3,strong { font-weight:600 }
+    h1,h2,h3 { text-wrap:balance; letter-spacing:-.02em }
+    h2 { font-size:40px; line-height:1.12 }
+    h3 { font-size:24px; line-height:1.22 }
+    svg { display:block }
+    .icon { width:1.2em; height:1.2em; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; flex:none }
+    .wrap { width:min(1060px,calc(100% - 96px)); margin-inline:auto }
+    .section { padding-block:80px }
+    .alternate,footer { background:var(--bg-alt) }
+    .caption { max-width:770px; margin-top:16px; color:var(--text-secondary); text-wrap:pretty }
+    .skip { position:fixed; top:-180px; left:15px; padding:10px 20px; z-index:20; background:var(--accent); color:white }
+    .skip:focus { top:8px; color:white }
+    .bar { position:fixed; top:0; inset-inline:0; z-index:10; height:48px; background:var(--nav-bg);
+      -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px) }
+    .header,.brand,.nav,.controls,.actions,.btn,.link,.foot,.dialog-top { display:flex; align-items:center }
+    .header { height:48px; justify-content:space-between; font-size:13px }
+    .brand { gap:8px; font-weight:600; white-space:nowrap; letter-spacing:-.01em }
+    .brand svg { width:30px; color:var(--accent) }
+    .nav { gap:38px }
+    .nav a { display:flex; align-items:center; min-height:44px }
+    .nav a[aria-current] { color:var(--accent) }
+    .controls { gap:4px }
+    .controls button,.close-dialog { display:grid; place-items:center; width:42px; height:42px; border-radius:50% }
+    .controls svg,.close-dialog svg { width:19px; height:19px }
+    #menu, :root:not([data-theme=dark]) .sun, [data-theme=dark] .moon, #menu[aria-expanded=false] .close, #menu[aria-expanded=true] .open { display:none }
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme]) #theme .sun { display:block }
+      :root:not([data-theme]) #theme .moon { display:none }
+    }
+
+    /* Introduction and the impedance-plane illustration */
+    .hero { overflow:hidden }
+    .hero-grid { display:grid; grid-template-columns:52% 48%; align-items:center; padding-block:65px 55px }
+    .bio { position:relative; z-index:1 }
+    .eyebrow { color:var(--accent); font-weight:600; font-size:15px; line-height:1.3 }
+    h1 { display:flex; align-items:baseline; gap:20px; font-size:clamp(56px,5.3vw,64px); line-height:1.1; margin:14px 0 18px; white-space:nowrap }
+    h1 .cname { color:var(--text-secondary); font-size:.45em; font-weight:500; letter-spacing:0 }
+    :lang(zh-CN) > .hero-grid h1 { flex-direction:row-reverse; justify-content:flex-end }
+    html[lang=zh-CN] h1 .cname { color:var(--text); font-size:1em; font-weight:600; letter-spacing:-.02em }
+    html[lang=zh-CN] h1 .latin { color:var(--text-secondary); font-size:.5em; font-weight:500 }
+    .role { font-weight:600; text-wrap:balance }
+    .affil { color:var(--text-secondary); font-size:14px; margin-top:4px; text-wrap:balance }
+    .intro { margin-top:19px; max-width:485px; text-wrap:pretty }
+    .intro strong { font-weight:500 }
+    .actions { gap:25px; margin-top:27px; flex-wrap:wrap }
+    .btn,.link { justify-content:center; width:fit-content; gap:.34em; color:var(--accent); background:transparent; min-height:44px }
+    .primary { color:white; background:var(--accent); border-radius:980px; padding:12px 22px; line-height:1.25 }
+    .primary:hover { background:var(--accent-hover); color:white }
+    .chev { font-family:var(--sans); font-size:1.34em; line-height:1; font-weight:400; transform:translateY(-.045em) }
+    :is(.link,.btn:not(.primary),.reset):hover { color:var(--accent-hover); text-decoration:underline; text-underline-offset:.18em }
+    .art { width:100%; position:relative; aspect-ratio:1.4; pointer-events:none }
+    .art > svg { position:absolute; width:134%; height:124%; top:-12%; left:-8%; overflow:visible }
+    .art .formula { fill:var(--text-tertiary); font:17px var(--mono); stroke:var(--bg); stroke-width:5; paint-order:stroke }
+    .art .mark { stroke:var(--bg); stroke-width:3 }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; padding-bottom:72px }
+    .stat { padding:30px 10px; background:var(--bg-alt); text-align:center; border-radius:var(--radius) }
+    .stat-copy { display:flex; flex-direction:column-reverse; align-items:center }
+    .stat dd { font:600 48px/1.08 var(--mono); letter-spacing:-.055em; white-space:nowrap }
+    .stat dd small { font:600 22px/1 var(--mono); letter-spacing:-.02em; margin-left:-.31em }
+    .stat dd .zh small { font-family:var(--sans); margin-left:0 }
+    .stat dt { color:var(--text-secondary); font-size:14px; margin-top:10px; line-height:1.35; text-wrap:balance }
+
+    /* All four ranges share one scale from 20 to 140 GHz. */
+    .bands { margin-top:38px; --columns:minmax(0,35fr) minmax(0,16fr) minmax(0,49fr) }
+    .axis,.chip { display:grid; align-items:center; grid-template-columns:var(--columns); gap:20px }
+    .axis { color:var(--text-secondary); font-size:14px; margin-bottom:8px }
+    .scale { display:flex; position:relative; justify-content:space-between; color:var(--text-tertiary); font:13px/1.5 var(--mono) }
+    .scale span { width:0; display:flex; justify-content:center }
+    .scale::after { content:'GHz'; position:absolute; left:calc(100% + 20px) }
+    .scale,.track { margin-inline:10px 46px }
+    .chip { min-height:93px; padding-block:14px }
+    .chip h3 { font:600 21px/1.3 var(--mono); letter-spacing:-.04em; white-space:nowrap }
+    .chip p,.tech,.authors,.journal,.type,.foot,.helper,.notes,.error { font-size:14px; color:var(--text-secondary) }
+    .chip p { margin-top:4px }
+    .track { position:relative; height:48px; background:linear-gradient(to right,var(--border) 1px,transparent 1px) 0 0/16.6666667% 100%; border-right:1px solid var(--border) }
+    .track::before { content:""; position:absolute; inset-inline:0; top:50%; height:1px; background:var(--border) }
+    .track i { position:absolute; top:calc(50% - 6px); height:12px; left:var(--left); width:var(--length); background:var(--accent); border-radius:7px }
+    .paper { margin-top:36px; display:grid; grid-template-columns:130px 1fr; gap:35px; align-items:start }
+    .year { color:var(--text-tertiary); font:500 24px/1.3 var(--mono); letter-spacing:-.03em }
+    .type { display:block; margin-top:4px }
+    .paper h3 { max-width:840px; line-height:1.33; text-wrap:pretty }
+    .authors { margin-top:14px }
+    .authors strong { color:var(--text) }
+    .journal { margin-top:5px }
+    .meta { margin-top:14px }
+    .meta .link { font:14px var(--mono) }
+
+    /* RF tools */
+    .section.tools { padding-top:0 }
+    .tool-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin-top:32px }
+    .tool-card { display:flex; flex-direction:column; align-items:start; position:relative; background:var(--bg-alt);
+      border-radius:var(--radius); padding:34px 36px 24px }
+    .tool-card > svg { width:42px; height:42px; stroke-width:1.5; color:var(--accent); margin-bottom:26px }
+    .tool-card p { color:var(--text-secondary); margin-block:10px 19px; font-size:17px; text-wrap:pretty; max-width:410px }
+    .tool-card .link { margin-top:auto }
+    .tool-card .link::after { content:""; position:absolute; inset:0; border-radius:var(--radius) }
+    .tool-card:has(.link:focus-visible) { outline:3px solid var(--accent); outline-offset:4px }
+    .tool-card:has(.link:focus-visible) .link { outline:none }
+    .foot { padding-block:24px; gap:20px }
+    .foot .link:first-of-type { margin-left:auto }
+    .foot .link .icon { width:15px }
+    body:has(dialog[open]) { overflow:hidden }
+    .tool-dialog { position:fixed; margin:auto; width:min(890px,calc(100% - 32px)); max-width:none;
+      max-height:90vh; max-height:90dvh; padding:0 34px 32px; border:none; border-radius:var(--radius);
+      color:var(--text); background:var(--bg); overflow:auto; overscroll-behavior:contain }
+    .tool-dialog::backdrop { background:rgba(0,0,0,.46) }
+    [data-theme=dark] .tool-dialog { outline:1px solid var(--border) }
+    .dialog-top { position:sticky; z-index:1; top:0; padding:24px 0 14px; background:var(--bg); gap:14px; justify-content:space-between }
+    .dialog-top h2 { font-size:30px }
+    .close-dialog { background:var(--bg-alt); flex:none; width:36px; height:36px }
+    .tool-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px; margin-block:22px 15px; align-items:start }
+    .tool-plot { text-align:center; align-self:center; min-width:0 }
+    .fields,.results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+    .fields label { display:flex; flex-direction:column; justify-content:end; gap:6px; color:var(--text-secondary); font-size:14px }
+    .fields input { width:100%; min-height:44px; border-radius:11px; color:var(--text); padding:9px 12px; background:var(--bg);
+      border:1px solid var(--border); font:16px/1.4 var(--mono) }
+    .reset,.notes summary,.notes a { color:var(--accent); cursor:pointer }
+    .reset { min-height:40px; font-size:14px }
+    #pa-reset { margin-top:10px }
+    .error { padding:12px; border-left:3px solid var(--warning); background:var(--bg-alt); color:var(--text) }
+    .results { margin-top:14px; gap:10px }
+    .results > div { padding:15px; background:var(--bg-alt); border-radius:var(--radius); display:flex; flex-direction:column }
+    .results dt { color:var(--text-secondary); font-size:14px; line-height:1.35; margin-bottom:6px }
+    .results dd { margin-top:auto; font:600 20px/1.35 var(--mono); overflow-wrap:anywhere }
+    .notes { margin-top:18px; overflow-wrap:anywhere }
+    .notes summary { padding-block:9px }
+    .notes p { margin-block:10px }
+    .notes a:hover { text-decoration:underline }
+    @media (min-width:701px) {
+      .art { clip-path:inset(-25% -90% -25% -2%) }
+      #ribbons { stroke:url(#wave-wide) }
+    }
+    @media (max-width:980px) {
+      .wrap { width:calc(100% - 68px) }
+      .hero-grid { grid-template-columns:55% 45%; padding-block:55px }
+      .art>svg { width:142%; left:-10%; height:135%; top:-17.5% }
+      .nav { gap:24px }
+      .stat dt { font-size:13px }
+      .chip h3 { font-size:19px }
+      .chip { min-height:98px }
+      .paper { grid-template-columns:120px 1fr; gap:18px }
+      .tools .tool-card { padding:27px 26px 18px }
+    }
+    @media (max-width:865px) {
+      .affil .sep { display:none }
+      .affil .ime { display:block }
+      .role .school { display:block }
+      .role .comma { display:none }
+      .fields { gap:10px }
+      .tool-grid { gap:20px }
+      .results > div { padding:13px }
+      .stat dd { font-size:41px }
+      .stat dd small { font-size:19px }
+      .stats { gap:12px }
+      .section { padding-block:62px }
+    }
+    @media (max-width:750px) {
+      #menu { display:grid }
+      .controls { gap:0 }
+      .nav { position:absolute; inset:48px 0 auto; background:var(--bg); display:none;
+        border-radius:0 0 18px 18px; padding:10px max(22px,5%) 22px; gap:0 }
+      .nav.expanded { display:grid }
+      .nav a { font-size:17px; min-height:46px }
+      .tool-dialog { padding:0 22px 22px }
+      .dialog-top { padding:18px 0 12px }
+      .dialog-top h2 { font-size:24px }
+      .tool-grid { grid-template-columns:1fr; margin-top:16px; gap:10px }
+      .tool-plot { width:100%; max-width:390px; margin:auto }
+      .notes { margin-top:10px }
+    }
+    @media (max-width:700px) {
+      .wrap { width:calc(100% - 44px) }
+      .hero-grid { grid-template-columns:1fr; padding-block:48px 24px; text-align:center }
+      .bio { max-width:520px; margin-inline:auto }
+      .eyebrow { font-size:14px }
+      h1,html[lang=zh-CN] #name { justify-content:center; gap:14px; margin:13px 0 16px }
+      .intro { margin:17px auto 0; text-wrap:balance; max-width:490px }
+      .actions { margin-top:23px; justify-content:center; gap:22px }
+      .art { height:clamp(205px,54vw,264px); margin-top:16px }
+      .art>svg { width:130%; left:-9%; height:113%; top:-6.5% }
+      .stats { padding-bottom:48px; gap:9px }
+      .stat { padding:22px 5px }
+      .stat dd { font-size:clamp(24px,6.5vw,38px) }
+      .stat dd small { font-size:max(12px,.5em); letter-spacing:0; margin-left:-.28em }
+      .stat dt { font-size:12px; margin-top:8px; max-width:126px }
+      .section { padding-block:48px }
+      h2 { font-size:34px }
+      .caption { margin-top:14px }
+      .axis { display:block; margin:0 0 5px }
+      .axis>span { display:none }
+      .bands { margin-top:26px }
+      .chip { grid-template-columns:1fr auto; gap:10px 6px; align-items:start; padding-block:15px }
+      .chip h3 { font-size:18px }
+      .tech { margin-top:2px }
+      .track { grid-column:1/-1; height:26px }
+      .track i { height:8px; top:calc(50% - 4px) }
+      .scale { font-size:12px }
+      .paper { margin-top:22px; grid-template-columns:1fr; gap:12px }
+      .year { font-size:16px }
+      .type { display:inline; margin-left:10px }
+      .paper h3 { font-size:21px }
+      .tool-cards { grid-template-columns:1fr; gap:16px; margin-top:24px }
+      .tool-card h3 { font-size:22px }
+      .tool-card > svg { margin-bottom:20px }
+      .tool-card p { margin-bottom:10px }
+      .foot { gap:6px 12px; flex-wrap:wrap }
+      .foot>span { width:100% }
+      .foot .link:first-of-type { margin:0 }
+      .foot .link:last-child { margin-left:auto }
+    }
+    @media (max-width:440px) {
+      .stats { width:calc(100% - 28px); gap:7px }
+      .stat dt { font-size:11.5px }
+      .tool-dialog { width:calc(100% - 16px); padding-inline:16px; max-height:94dvh }
+      .results dd { font-size:17px }
+    }
+    @media (max-width:375px) {
+      .wrap { width:calc(100% - 32px) }
+      h1,html[lang=zh-CN] #name { font-size:clamp(46px,14.8vw,55px); gap:10px }
+      .actions { gap:17px; font-size:16px }
+      .stat dt { font-size:11px }
+      .stat { padding-inline:3px }
+      .stat dd { font-size:23px }
+      .chip h3 { font-size:16px }
+      .chip p,.tech { font-size:13px }
+      .tool-dialog { padding-inline:12px }
+      .dialog-top h2 { font-size:22px }
+      .results > div { padding:11px }
+    }
+    @keyframes enter { from { opacity:0; transform:translateY(20px) } to { opacity:1; transform:translateY(0) } }
+    @media (prefers-reduced-motion:no-preference) {
+      .enter { animation:enter .5s cubic-bezier(.2,.65,.3,1) both }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+    @media print {
+      html { color-scheme:light }
+      .bar,.controls,.actions,.art,footer,.skip,dialog,.tools { display:none!important }
+      body { padding:0 }
+      .wrap { width:100% }
+      .hero-grid,.section,.stats { padding:16px 0 }
+      .hero-grid { display:block }
+      .intro { max-width:none }
+      .chip,.paper { break-inside:avoid }
+      * { color:#1D1D1F!important; background-color:white!important; animation:none!important }
+      .track i { background:#0071E3!important; print-color-adjust:exact }
+    }
+
+  .sm-bar,.sm-choices{display:flex;align-items:center;gap:10px}
+  .sm-bar{justify-content:space-between;margin:16px 0;flex-wrap:wrap}
+  .sm-choices{font-size:14px;gap:5px}
+  .sm-choices button{font:500 14px var(--mono);width:36px;height:36px;border-radius:50%;background:var(--bg-alt);color:var(--text)}
+  .sm-choices [aria-pressed=true]{background:var(--accent);color:#fff}
+  #sm-chart{display:block;width:100%;max-width:340px;margin:auto;touch-action:none;cursor:crosshair;user-select:none}
+  #sm-chart text{fill:var(--text-tertiary);font:9px var(--mono);text-anchor:middle}
+  #sm-caption{margin:4px 0;text-align:center}
+  #sm-results dd{font-size:clamp(14px,2vw,18px);font-family:var(--mono);overflow-wrap:anywhere}
+  #sm-formula p{margin-block:10px}
+  .sm-eq{font-family:var(--mono);overflow-wrap:anywhere}
+  </style>
+</head>
+<body id="top">
+  <a href="#main" class="skip"><span class="en">Skip to content</span><span class="zh">跳至正文</span></a>
+  <svg lang="en" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+      <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    </defs>
+  </svg>
+  <header class="bar">
+    <div class="wrap header">
+      <a class="brand" href="#top">
+        <svg lang="en" viewBox="0 0 46 38" fill="none" aria-hidden="true">
+          <path d="M1 19H8C12 19 12 9 15 9S19 34 23 34 26 4 30 4 33 19 38 19H45" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+          <circle cx="1.8" cy="19" r="1.8" fill="currentColor"/><circle cx="44.2" cy="19" r="1.8" fill="currentColor"/>
+        </svg>Qin Dong
+      </a>
+      <nav id="nav" class="nav" aria-label="Main navigation">
+        <a href="#about" aria-current="location"><span class="en">About</span><span class="zh">简介</span></a>
+        <a href="#chips"><span class="en">Chips</span><span class="zh">芯片作品</span></a>
+        <a href="#publications"><span class="en">Publications</span><span class="zh">发表论文</span></a>
+        <a href="#tools"><span class="en">RF Tools</span><span class="zh">射频工具</span></a>
+      </nav>
+      <div class="controls">
+        <button type="button" id="lang" aria-label="切换到中文"><span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">EN</span></button>
+        <button type="button" id="theme" aria-label="Switch to dark mode">
+          <svg lang="en" class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9.1 9.1 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+          <svg lang="en" class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
+        </button>
+        <button type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+          <svg lang="en" viewBox="0 0 24 24" class="icon open" aria-hidden="true"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg>
+          <svg lang="en" viewBox="0 0 24 24" class="icon close" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section id="about" class="hero" aria-labelledby="name">
+      <div class="wrap hero-grid">
+        <div class="bio">
+          <div class="eyebrow"><span class="en">RF &amp; Millimeter-Wave Circuits</span><span class="zh">射频与毫米波集成电路</span></div>
+          <h1 id="name"><span class="latin" lang="en">Qin Dong</span><span class="cname" lang="zh-CN">董勤</span></h1>
+          <p class="role"><span class="en">PhD Candidate<span class="comma">, </span><span class="school">National University of Singapore</span></span><span class="zh">新加坡国立大学<span class="school">电子与计算机工程系博士候选人</span></span></p>
+          <p class="affil"><span class="en">Electrical &amp; Computer Engineering<span class="sep"> · </span><span class="ime">Research at A*STAR&nbsp;IME</span></span><span class="zh">在新加坡 A*STAR 微电子研究所（IME）开展研究</span></p>
+          <p class="intro">
+            <span class="en">I design millimeter-wave and sub-terahertz <strong>SiGe BiCMOS power amplifiers</strong> and develop AI methods for RF circuit design.</span>
+            <span class="zh">我专注于毫米波与亚太赫兹 <strong>SiGe BiCMOS 功率放大器</strong>设计，也研究如何用人工智能实现射频电路设计自动化。</span>
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#chips"><span class="en">View chips</span><span class="zh">查看芯片</span></a>
+            <a class="btn" href="#publications"><span class="en">Publications</span><span class="zh">发表论文</span><span class="chev" aria-hidden="true">›</span></a>
+          </div>
+        </div>
+        <!-- An illustrative normalized Smith chart. No chip images or measured data. -->
+        <div class="art" aria-hidden="true">
+          <svg lang="en" viewBox="0 0 660 440" fill="none" focusable="false">
+            <defs>
+              <clipPath id="rim"><circle r="163"/></clipPath>
+              <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".95" fill="var(--border)" opacity=".48"/></pattern>
+              <linearGradient id="wave-ink" x1="0" x2="1"><stop stop-color="var(--accent)" stop-opacity="0"/><stop offset=".16" stop-color="var(--accent)"/><stop offset=".66" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient>
+              <linearGradient id="wave-wide" href="#wave-ink" gradientUnits="userSpaceOnUse" x1="72" x2="810"/>
+              <radialGradient id="fog"><stop offset=".48" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+              <mask id="field"><ellipse cx="306" cy="220" rx="345" ry="219" fill="url(#fog)"/></mask>
+            </defs>
+            <rect x="-35" y="0" width="700" height="440" fill="url(#dots)" mask="url(#field)"/>
+            <g id="ribbons" stroke="url(#wave-ink)" stroke-width="1" opacity=".42"></g>
+            <g transform="translate(284,220)">
+              <circle r="191" stroke="var(--border)" stroke-width=".8" stroke-dasharray="1 5" opacity=".85"/>
+              <g id="ticks" stroke="var(--border)" stroke-width="1"></g>
+              <circle r="163" fill="var(--bg)" fill-opacity=".97" stroke="var(--border)" stroke-width="1.45"/>
+              <g clip-path="url(#rim)">
+                <g id="grid-minor" stroke="var(--border)" stroke-width=".75" opacity=".62"></g>
+                <g id="grid-major" stroke="var(--border)" stroke-width="1.18" opacity="1"></g>
+              </g>
+              <path d="M-185 0H187" stroke="var(--border)" stroke-width="1.15"/>
+              <path d="M0-185V185" stroke="var(--border)" stroke-width=".85" stroke-dasharray="4 5" opacity=".8"/>
+              <g id="match" stroke-linecap="round" stroke-linejoin="round"></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat reveal">
+          <dl class="stat-copy"><dt><span class="en">PA chips designed</span><span class="zh">功放芯片设计</span></dt><dd lang="en">4<span class="zh"><small> 款</small></span></dd></dl>
+        </div>
+        <div class="stat reveal">
+          <dl class="stat-copy"><dt><span class="en">Highest design frequency</span><span class="zh">设计频段上限</span></dt><dd lang="en">135 <small>GHz</small></dd></dl>
+        </div>
+        <div class="stat reveal">
+          <dl class="stat-copy"><dt><span class="en">Highest measured frequency</span><span class="zh">实测频率上限</span></dt><dd lang="en">110 <small>GHz</small></dd></dl>
+        </div>
+      </div>
+    </div>
+    <section id="chips" class="section alternate" aria-labelledby="chips-title">
+      <div class="wrap">
+        <div class="section-head reveal"><h2 id="chips-title"><span class="en">Chip designs</span><span class="zh">芯片作品</span></h2></div>
+        <p class="caption reveal">
+          <span class="en">For each power amplifier, I designed the circuit, ran EM simulations, completed layout and DRC/LVS checks, and measured the chip.</span>
+          <span class="zh">这四款功放的原理图设计、EM 仿真、版图、DRC/LVS 验证及芯片测试均由我独立完成。</span>
+        </p>
+        <div class="bands reveal">
+          <div class="axis" aria-hidden="true">
+            <span><span class="en">Design band &amp; topology</span><span class="zh">设计频段与结构</span></span>
+            <span><span class="en">Technology</span><span class="zh">工艺</span></span>
+            <div class="scale" lang="en"><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span><span>120</span><span>140</span></div>
+          </div>
+          <!-- Bars show design frequencies on a common 20–140 GHz scale. -->
+          <article class="chip">
+            <div><h3 lang="en">34.5–78.5 GHz</h3><p><span class="en">Two-stage differential cascode PA</span><span class="zh">两级差分 Cascode 功率放大器</span></p></div>
+            <span class="tech">130 nm SiGe</span>
+            <div class="track" aria-hidden="true"><i style="--left:12.083333%;--length:36.666667%"></i></div>
+          </article>
+          <article class="chip">
+            <div><h3 lang="en">41–97 GHz</h3><p><span class="en">Wideband PA</span><span class="zh">宽带功率放大器</span></p></div>
+            <span class="tech">130 nm SiGe</span>
+            <div class="track" aria-hidden="true"><i style="--left:17.5%;--length:46.666667%"></i></div>
+          </article>
+          <article class="chip">
+            <div><h3 lang="en">108.5–135 GHz</h3><p><span class="en">Three-stage D-band PA</span><span class="zh">三级 D 波段功率放大器</span></p></div>
+            <span class="tech">130 nm SiGe</span>
+            <div class="track" aria-hidden="true"><i style="--left:73.75%;--length:22.083333%"></i></div>
+          </article>
+          <article class="chip">
+            <div><h3 lang="en">24–28 GHz</h3><p><span class="en">2 W-class GaN MMIC PA</span><span class="zh">2 W 级 GaN MMIC 功率放大器</span></p></div>
+            <span class="tech">GaN</span>
+            <div class="track" aria-hidden="true"><i style="--left:3.333333%;--length:3.333333%"></i></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="publications" class="section" aria-labelledby="pub-title">
+      <div class="wrap reveal">
+        <h2 id="pub-title"><span class="en">Publications</span><span class="zh">发表论文</span></h2>
+        <article class="paper">
+          <div><time datetime="2024-10" class="year" lang="en">2024</time><span class="type"><span class="en">Journal article</span><span class="zh">期刊论文</span></span></div>
+          <div>
+            <h3 lang="en"><a href="https://doi.org/10.1002/cta.4031" target="_blank" rel="noopener noreferrer">Modified elliptic response bandpass filtering integrated high-efficiency GaN MMIC power amplifier at 24–28 GHz</a></h3>
+            <p class="authors" lang="en"><strong>Qin Dong</strong>, Xiao-Wei Zhu, Rui-Jia Liu, Zi Ming Zhao, Peng Chen, Xian-Long Yang, Yang Cao</p>
+            <p class="journal" lang="en"><cite>International Journal of Circuit Theory and Applications</cite>, 52(10), 4939–4953, 2024.</p>
+            <div class="meta">
+              <a class="link" href="https://doi.org/10.1002/cta.4031" target="_blank" rel="noopener noreferrer">
+                DOI 10.1002/cta.4031 <svg lang="en" class="icon" aria-hidden="true"><use href="#up-right"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="tools" class="section tools" aria-labelledby="tools-title">
+      <div class="wrap">
+        <h2 id="tools-title" class="reveal"><span class="en">RF design tools</span><span class="zh">射频设计工具</span></h2>
+        <p class="caption reveal"><span class="en">All calculations run in your browser. Your inputs stay on your device.</span><span class="zh">所有计算都在浏览器本地完成，输入的参数不会上传。</span></p>
+        <div class="tool-cards">
+          <article class="tool-card reveal">
+            <svg lang="en" class="icon" viewBox="0 0 44 44" aria-hidden="true">
+              <path d="M5 4v34h35M5 12h4m-4 9h4M5 30h4m10 8v-4m10 4v-4"/>
+              <path d="m12.8 10.8 15.5 17.5M33 30h6"/>
+              <circle cx="11" cy="9" r="2.5"/><circle cx="30" cy="30" r="2.5"/>
+            </svg>
+            <h3 id="pa-card-title"><span class="en">PA load line</span><span class="zh">PA 负载线</span></h3>
+            <p><span class="en">Estimate the ideal Class B load and peak current for a target output power.</span><span class="zh">根据目标输出功率估算理想 B 类功放的最优负载和峰值电流。</span></p>
+            <button class="link" type="button" aria-haspopup="dialog" aria-controls="pa-dialog" aria-labelledby="pa-open pa-card-title">
+              <span id="pa-open"><span class="en">Open</span><span class="zh">打开</span></span><span class="chev" aria-hidden="true">›</span>
+            </button>
+          </article>
+          <article class="tool-card reveal">
+            <svg lang="en" class="icon" viewBox="0 0 44 44" aria-hidden="true">
+              <circle cx="22" cy="22" r="18.5"/><circle cx="31.25" cy="22" r="9.25"/>
+              <path d="M3.5 22h37M22 3.5a18.5 18.5 0 0 0 18.5 18.5M22 40.5A18.5 18.5 0 0 1 40.5 22M12 6.5C20 14 27 15 40.5 22M12 37.5C20 30 27 29 40.5 22"/>
+            </svg>
+            <h3 id="smith-card-title"><span class="en">Smith chart</span><span class="zh">史密斯圆图</span></h3>
+            <p><span class="en">Drag a load on the chart and compare two L-network matching solutions.</span><span class="zh">在圆图上拖动负载点，比较两组 L 型匹配方案与元件值。</span></p>
+            <button class="link" type="button" aria-haspopup="dialog" aria-controls="smith-dialog" aria-labelledby="sm-open smith-card-title">
+              <span id="sm-open"><span class="en">Open</span><span class="zh">打开</span></span><span class="chev" aria-hidden="true">›</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>© Qin Dong · 董勤</span>
+      <a class="link" href="https://github.com/passiondong" rel="noopener noreferrer" target="_blank">GitHub <svg lang="en" class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+      <a class="link" href="#top"><span class="en">Back to top</span><span class="zh">回到顶部</span><svg lang="en" class="icon" aria-hidden="true" style="transform:rotate(180deg)"><use href="#down"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="pa-dialog" class="tool-dialog" aria-labelledby="pa-title">
+    <div class="dialog-top">
+      <h2 id="pa-title"><span class="en">PA load line</span><span class="zh">PA 负载线</span></h2>
+      <button class="close-dialog" type="button" aria-label="Close" autofocus>
+        <svg lang="en" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <p class="helper"><span class="en">Ideal single-ended tuned Class B, at the intrinsic device plane.</span><span class="zh">理想单端调谐 B 类，以器件内在端口为参考面。</span></p>
+    <div class="tool-grid" id="pa-grid">
+      <div>
+        <div class="fields">
+          <label><span><span class="en">Supply (V)</span><span class="zh">电源电压 (V)</span></span><input lang="en" type="number" id="pa-vdd" inputmode="decimal" step="any" min="0" value="3" required></label>
+          <label><span><span class="en">Knee (V)</span><span class="zh">膝点电压 (V)</span></span><input lang="en" type="number" id="pa-vk" inputmode="decimal" step="any" min="0" value="0.5" required></label>
+          <label><span><span class="en">Target power (W)</span><span class="zh">目标基波功率 (W)</span></span><input lang="en" type="number" id="pa-power" inputmode="decimal" step="any" min="0" value="0.25" required></label>
+          <label><span><span class="en">External load (Ω)</span><span class="zh">外接负载 (Ω)</span></span><input lang="en" type="number" id="pa-load" inputmode="decimal" step="any" min="0" value="50" required></label>
+        </div>
+        <button type="button" class="reset" id="pa-reset"><span class="en">Reset example</span><span class="zh">恢复示例</span></button>
+        <p class="error" id="pa-error" role="alert" hidden><span class="en">Use finite values with supply &gt; knee ≥ 0, positive power and positive load. Check the units and number range.</span><span class="zh">电源电压需大于膝点电压，膝点电压不能为负。功率和负载应为正数。请检查单位及数值范围。</span></p>
+      </div>
+      <div class="tool-plot" id="pa-plot">
+        <svg lang="en" viewBox="0 0 380 240" width="100%" role="img" aria-labelledby="pa-plot-title" style="font:14px var(--mono);display:block">
+          <title id="pa-plot-title">Class B · I–V</title>
+          <g fill="none" stroke="var(--border)" stroke-width="1">
+            <path d="M56 28V196H360M56 154H360M56 112H360M56 70H360M56 28H360"/>
+            <path id="pa-guides" stroke-dasharray="4 4"/>
+          </g>
+          <g fill="var(--text-tertiary)" text-anchor="middle">
+            <text x="56" y="17">I (A)</text><text x="354" y="234">V (V)</text>
+            <text x="47" y="201" text-anchor="end">0</text>
+            <text id="pa-y" x="47" y="33" text-anchor="end"/>
+            <text id="pa-xk" y="217"/><text id="pa-xd" y="217"/><text id="pa-xm" x="354" y="217"/>
+          </g>
+          <path id="pa-line" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="var(--accent)"><circle id="pa-knee" cy="28" r="4.5"/><circle id="pa-bias" cy="196" r="4.5"/><circle cx="354" cy="196" r="4.5"/></g>
+        </svg>
+        <p class="helper"><span class="en">The device cuts off from the supply voltage to <span id="pa-max-en"></span>.</span><span class="zh">器件在电源电压至 <span id="pa-max-zh"></span> 之间截止。</span></p>
+      </div>
+    </div>
+    <dl class="results" id="pa-results" aria-live="polite">
+      <div><dt><span class="en">Ideal load</span><span class="zh">理想最优负载</span></dt><dd lang="en" id="pa-r"></dd></div>
+      <div><dt><span class="en">External / ideal load</span><span class="zh">外接阻抗 / 理想负载</span></dt><dd lang="en" id="pa-ratio"></dd></div>
+      <div><dt><span class="en">Device peak current</span><span class="zh">器件峰值电流</span></dt><dd lang="en" id="pa-peak"></dd></div>
+      <div><dt><span class="en">Fundamental peak current</span><span class="zh">基波峰值电流</span></dt><dd lang="en" id="pa-fund"></dd></div>
+    </dl>
+    <details class="notes">
+      <summary><span class="en">Equations, assumptions and reference</span><span class="zh">公式、适用条件与参考文献</span></summary>
+      <p><span class="en">The matching network transforms the external resistance to Rₒₚₜ at the fundamental. The ratio shown is an impedance ratio. Assume a full sinusoidal voltage swing, half-sine device current and lossless matching.</span><span class="zh">匹配网络在基波处将外接电阻变换为 Rₒₚₜ，显示的变比为阻抗比。假设电压正弦满摆幅、器件电流为半正弦波，匹配网络无损。</span></p>
+      <p lang="en" style="font-family:var(--mono)">V<sub>p</sub> = V<sub>DD</sub> − V<sub>k</sub><br>P = V<sub>p</sub> I<sub>1</sub> / 2<br>R<sub>opt</sub> = V<sub>p</sub>² / (2P)<br>I<sub>pk</sub> = 4P / V<sub>p</sub><br>I<sub>1</sub> = I<sub>pk</sub> / 2</p>
+      <p><span class="en">Check device current and breakdown limits separately. Use load-pull data to refine the actual complex load.</span><span class="zh">需另行核对器件电流与击穿限制，实际最优复负载需结合负载牵引数据确定。</span></p>
+      <a href="https://doi.org/10.1017/S1759078725101682" target="_blank" rel="noopener noreferrer"><span class="en">Powell et al., Eqs. 1 and 6, Fig. 2 ›</span><span class="zh">Powell 等，式 1、式 6 及图 2 ›</span></a>
+    </details>
+  </dialog>
+  <dialog id="smith-dialog" class="tool-dialog" aria-labelledby="smith-title">
+    <div class="dialog-top">
+      <h2 id="smith-title"><span class="en">Smith chart · L matching</span><span class="zh">史密斯圆图 · L 型匹配</span></h2>
+      <button class="close-dialog" type="button" aria-label="Close" autofocus>
+        <svg lang="en" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <div class="tool-grid">
+      <div>
+        <div class="fields">
+          <label><span><span class="en">Frequency</span><span class="zh">频率</span> (GHz)</span><input lang="en" id="sm-f" type="number" step="any" min="0" value="60"></label>
+          <label><span>Z₀ (Ω)</span><input lang="en" id="sm-z0" type="number" step="any" min="0" value="50"></label>
+          <label><span><span class="en">Load R</span><span class="zh">负载电阻 R</span> (Ω)</span><input lang="en" id="sm-r" type="number" step="any" min="0" value="12.5"></label>
+          <label><span><span class="en">Load X</span><span class="zh">负载电抗 X</span> (Ω)</span><input lang="en" id="sm-x" type="number" step="any" value="-27.5"></label>
+        </div>
+        <div class="sm-bar">
+          <div class="sm-choices" id="sm-choices">
+            <span class="en">Solution</span><span class="zh">匹配解</span>
+            <button type="button" aria-pressed="true">A</button><button type="button" aria-pressed="false">B</button>
+          </div>
+          <button type="button" class="reset" id="sm-reset"><span class="en">Reset</span><span class="zh">重置</span></button>
+        </div>
+        <p id="sm-error" class="error" role="alert" hidden><span class="en">Enter positive f, Z₀ and R and a finite X. Check units for extreme values.</span><span class="zh">频率、Z₀、R 需为正，X 须为有限数。数值极端时请检查单位。</span></p>
+        <div id="sm-data" aria-live="polite">
+          <p class="helper" id="sm-order"></p>
+          <dl class="results" id="sm-results">
+            <div><dt id="sm-first"></dt><dd lang="en" id="sm-v1"></dd></div>
+            <div><dt id="sm-second"></dt><dd lang="en" id="sm-v2"></dd></div>
+            <div><dt>|Γ<sub>L</sub>| ∠°</dt><dd lang="en" id="sm-gamma"></dd></div>
+            <div><dt><span class="en">Load VSWR</span><span class="zh">负载驻波比</span></dt><dd lang="en" id="sm-vswr"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="tool-plot">
+        <svg lang="en" id="sm-chart" viewBox="-120 -120 240 240" fill="none" role="img" aria-labelledby="sm-caption">
+          <defs><clipPath id="sm-rim"><circle r="100"/></clipPath></defs>
+          <circle r="100" stroke="var(--border)" fill="var(--bg)"/>
+          <g id="sm-grid" stroke="var(--border)" clip-path="url(#sm-rim)"><path d="M-100 0H100" stroke-width=".7"/></g>
+          <g id="sm-axis"></g>
+          <g id="sm-path" stroke-linecap="round" stroke-width="2.6">
+            <path id="sm-a" stroke="var(--accent)"/><path id="sm-b" stroke="var(--curve-2)"/>
+            <circle id="sm-mid" r="2.5" fill="var(--curve-2)" stroke="var(--bg)" stroke-width="1"/>
+            <circle id="sm-start" r="4" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.2"/>
+            <circle r="2.5" fill="var(--bg)" stroke="var(--text)" stroke-width="1.1"/>
+          </g>
+        </svg>
+        <p class="helper" id="sm-caption"><span class="en">Click or drag inside the chart to set the load. Follow the path to the matched center.</span><span class="zh">点击或拖动圆内的蓝点设置负载，匹配轨迹终点为圆心。</span></p>
+      </div>
+    </div>
+    <details id="sm-formula" class="notes">
+      <summary><span class="en">Equations, assumptions and reference</span><span class="zh">公式、适用条件与出处</span></summary>
+      <p><span class="en">The source and line have real impedance Z₀. These single-frequency solutions assume ideal lossless elements and exclude parasitics. Γ and VSWR describe the load before matching.</span><span class="zh">源阻抗和线的特性阻抗均取实数 Z₀。单频计算采用理想无损元件，未考虑寄生效应。Γ 与驻波比均为匹配前的负载值。</span></p>
+      <p class="sm-eq" lang="en">z = (R + jX)/Z₀ = r + jx, y = 1/z = g + jb<br>Γ = (z − 1)/(z + 1), VSWR = (1 + |Γ|)/(1 − |Γ|)</p>
+      <p><span class="en">From the load, add normalized series reactance Xₛ′ or shunt susceptance Bₚ′ until the next step can reach the chart center. A and B select the two signs.</span><span class="zh">从负载向源端依次加入归一化串联电抗 Xₛ′ 或并联电纳 Bₚ′，使终点落在圆心。A、B 分别选择正、负号。</span></p>
+      <p class="sm-eq" lang="en">r &lt; 1 → u = ±√(r(1−r)), Xₛ′ = u−x, Bₚ′ = u/r<br>r ≥ 1 → v = ±√(g(1−g)), Bₚ′ = v−b, Xₛ′ = v/g</p>
+      <p class="sm-eq" lang="en">ω = 2πf, Xₛ = Z₀Xₛ′, Bₚ = Bₚ′/Z₀<br>Zᴸ = jωL, Zᶜ = 1/(jωC), Y = 1/Z</p>
+      <a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_III_-_Networks_%28Steer%29/06%253A_Chapter_6/6.4%253A_The_L_Matching_Network" target="_blank" rel="noopener noreferrer">M. Steer, Microwave and RF Design III, §6.4, The L Matching Network ›</a>
+    </details>
+  </dialog>
+  <script>
+  (() => {
+    'use strict';
+    const root = document.documentElement;
+    const el = id => document.getElementById(id);
+    const menu = el('menu'), nav = el('nav');
+    const setPreference = (key,value) => { try { localStorage.setItem(key,value); } catch {} };
+    function setLabels() {
+      const zh = root.lang === 'zh-CN';
+      const dark = darkMode();
+      document.title = zh ? '董勤 · 射频与毫米波集成电路设计' : 'Qin Dong · RF & Millimeter-Wave Circuit Design';
+      el('lang').setAttribute('aria-label', zh ? 'Switch to English' : '切换到中文');
+      el('theme').setAttribute('aria-label', zh ? (dark ? '切换至浅色模式' : '切换至深色模式') :
+        (dark ? 'Switch to light mode' : 'Switch to dark mode'));
+      nav.setAttribute('aria-label', zh ? '主导航' : 'Main navigation');
+      document.querySelectorAll('.close-dialog').forEach(btn => btn.setAttribute('aria-label',zh ? '关闭' : 'Close'));
+      menu.setAttribute('aria-label', zh ? '菜单' : 'Menu');
+    }
+    setLabels();
+    deviceTheme.addEventListener('change',event => {
+      if (selectedTheme === 'light' || selectedTheme === 'dark') return;
+      setLabels();
+    });
+    el('lang').addEventListener('click', () => {
+      root.lang = root.lang === 'en' ? 'zh-CN' : 'en';
+      setPreference('qd-language',root.lang);
+      setLabels();
+    });
+    el('theme').addEventListener('click', () => {
+      root.dataset.theme = darkMode() ? 'light' : 'dark';
+      selectedTheme=root.dataset.theme;
+      setPreference('qd-theme',selectedTheme);
+      setLabels();
+    });
+    function expand(open) {
+      nav.classList.toggle('expanded',open);
+      menu.setAttribute('aria-expanded',String(open));
+    }
+    menu.addEventListener('click', e => {
+      const open = !nav.classList.contains('expanded');
+      expand(open);
+      if (open && e.detail === 0) nav.querySelector('a').focus();
+    });
+    document.addEventListener('click', e => { if (!menu.contains(e.target)) expand(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && nav.classList.contains('expanded')) {expand(false);menu.focus();}
+    });
+    document.addEventListener('focusin', e => { if (!e.target.closest('.header')) expand(false); });
+    const links = [...nav.querySelectorAll('a')];
+    const sections = links.map(a => el(a.hash.slice(1)));
+    let active = 0;
+    function markSection() {
+      const atEnd = window.scrollY + innerHeight >= root.scrollHeight - 3;
+      const near = sections.reduce((current,sec,i) => sec.getBoundingClientRect().top < 130 ? i : current,0);
+      const target = links.findIndex(a => a.hash === location.hash);
+      const next = atEnd ? (target >= near && target > 0 ? target : links.length-1) : near;
+      if (next !== active) {
+        links[active].removeAttribute('aria-current');
+        links[next].setAttribute('aria-current','location');
+        active = next;
+      }
+    }
+    ['scroll','resize','hashchange','pageshow'].forEach(type => window.addEventListener(type,markSection,{passive:true}));
+
+    // Draw a dimensionless example. Grid circles follow Gamma=(z-1)/(z+1).
+    const add = (id,tag,attrs) => {
+      const elem = document.createElementNS('http://www.w3.org/2000/svg',tag);
+      for (const [key,value] of Object.entries(attrs)) elem.setAttribute(key,String(value));
+      el(id).append(elem);
+      return elem;
+    };
+    const R = 163;
+    for (let i = 0; i <= 24; i++) {
+      const t = i/24;
+      const d = 'M-80 '+(245-50*t)+' C45 '+(250+130*t)+' 96 '+(62+170*t)+' 225 206 S424 '+
+        (360-70*t)+' 511 '+(196-116*t)+' S694 '+(244+145*t)+' 810 '+(195+86*t);
+      add('ribbons','path',{d});
+    }
+    for (let i = 0; i < 120; i++) {
+      add('ticks','path',{d:'M0 -170 V-'+(i%5===0?179:174),transform:'rotate('+i*3+')', opacity:i%5===0?.95:.5});
+    }
+    for (const [group,vals] of [
+      ['grid-minor',[.05,.1,.15,.3,.4,.6,.7,.8,.9,1.2,1.4,1.6,1.8,2.5,3,4,6,8,10]],
+      ['grid-major',[.2,.5,1,2,5]]
+    ]) {
+      for (const value of vals) {
+        add(group,'circle',{cx:R*value/(1+value),cy:0,r:R/(1+value)});
+        for (const sign of [-1,1]) add(group,'circle',{cx:R,cy:sign*R/value,r:R/value});
+      }
+    }
+    const coord = (real,imag) => {
+      const denom = (real+1)**2 + imag**2;
+      return [R*(real**2+imag**2-1)/denom, -R*2*imag/denom];
+    };
+    // Series reactance followed by shunt susceptance to reach the center.
+    const r=.25, start=coord(r,-.55), join=coord(r,Math.sqrt(r*(1-r)));
+    const series = 'M'+start+' A'+R/(1+r)+' '+R/(1+r)+' 0 0 1 '+join;
+    const shunt = 'M'+join+' A'+R/2+' '+R/2+' 0 0 1 0 0';
+    for (const [d,color] of [[series,'var(--accent)'],[shunt,'var(--curve-2)']]) {
+      add('match','path',{d,stroke:'var(--bg)','stroke-width':8});
+      add('match','path',{d,stroke:color,'stroke-width':4});
+    }
+    for (const [pos,color] of [[start,'var(--accent)'],[join,'var(--accent)'],[[0,0],'var(--curve-2)']]) {
+      add('match','circle',{cx:pos[0],cy:pos[1],r:11,fill:color,opacity:.16});
+      add('match','circle',{cx:pos[0],cy:pos[1],r:6.2,fill:color,'class':'mark'});
+    }
+    for (const [x,y,sub] of [[start[0]+13,start[1]+14,'L'],[14,19,'0']]) {
+      const label=add('match','text',{x,y,'class':'formula'});
+      label.textContent='Z';
+      const index = document.createElementNS('http://www.w3.org/2000/svg','tspan');
+      index.setAttribute('dy',4); index.setAttribute('font-size',12);
+      index.textContent=sub; label.append(index);
+    }
+  })();
+
+  (() => {
+    // Animate only on entry. Content stays readable with scripting or motion disabled.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer = new IntersectionObserver(items => {
+        for (const {target,isIntersecting} of items) {
+          if (!isIntersecting) continue;
+          target.classList.add('enter');
+          target.addEventListener('animationend',() => target.classList.remove('enter'),{once:true});
+          observer.unobserve(target);
+        }
+      }, {rootMargin:'0px 0px -8px 0px'});
+      document.querySelectorAll('.reveal').forEach(node => {
+        if (node.getBoundingClientRect().top >= innerHeight - 8) observer.observe(node);
+      });
+    }
+    for (const button of document.querySelectorAll('.tool-card button')) {
+      const dialog = document.getElementById(button.getAttribute('aria-controls'));
+      const close = dialog.querySelector('.close-dialog');
+      button.addEventListener('click',() => {
+        dialog.showModal();
+        dialog.scrollTop = 0;
+        close.focus({preventScroll:true});
+      });
+      close.addEventListener('click',() => dialog.close());
+      dialog.addEventListener('click',event => {
+        if (event.target !== dialog) return;
+        const box = dialog.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+      });
+      dialog.addEventListener('close',() => button.focus({preventScroll:true}));
+    }
+  })();
+
+  (() => {
+  const get = key => document.getElementById('pa-' + key);
+  const inputs = ['vdd','vk','power','load'].map(get);
+  const fmt = n => String(Number(n.toPrecision(5)));
+  const text = (key,s) => { get(key).textContent = s; };
+  const attr = (key,name,val) => get(key).setAttribute(name,val);
+  function update() {
+    const [vdd,vk,p,load] = inputs.map(el => el.valueAsNumber);
+    const vp = vdd - vk, vmax = vdd + vp, ip = 4*p/vp, r = 2*vp/ip, ratio = load/r;
+    const ok = vk >= 0 && vmax > vdd && [vp,p,load,vmax,ip,ip/2,r,ratio].every(n => n > 0 && Number.isFinite(n));
+    get('error').hidden = ok;
+    get('plot').hidden = get('results').hidden = !ok;
+    if (!ok) return;
+    text('r',fmt(r)+' Ω');
+    text('ratio',fmt(ratio)+' ∶ 1');
+    text('peak',fmt(ip)+' A');
+    text('fund',fmt(ip/2)+' A');
+    for (const lang of ['en','zh']) text('max-'+lang,fmt(vmax)+' V');
+    const xk = 56 + (vk/vmax)*298, xd = 56 + (vdd/vmax)*298;
+    attr('line','d','M'+xk+' 28L'+xd+' 196H354');
+    attr('guides','d','M'+xk+' 196V28M'+xd+' 28V196M354 28V196');
+    attr('knee','cx',xk);
+    attr('bias','cx',xd);
+    attr('xk','x',xk);
+    attr('xd','x',xd);
+    const tick = n => {
+      for (let precision=5; precision>0; precision--) {
+        const s = String(Number(n.toPrecision(precision)));
+        if (s.length <= 5) return s;
+      }
+      return n.toExponential(0);
+    };
+    text('y',tick(ip));
+    text('xk',354 - xk > 65 ? tick(vk) : '');
+    text('xd',354 - xd > 65 ? tick(vdd) : '');
+    text('xm',tick(vmax));
+  }
+  inputs.forEach(el => el.addEventListener('input',update));
+  get('reset').addEventListener('click',() => {
+    inputs.forEach(el => { el.value = el.defaultValue; });
+    update();
+  });
+  update();
+})();
+
+  (() => {
+  const by = id => document.getElementById('sm-' + id);
+  const inputs = ['f','z0','r','x'].map(by);
+  const choices = by('choices').querySelectorAll('button');
+  const svg = by('chart'), ns = 'http://www.w3.org/2000/svg';
+  const fmt = (v, digits=4) => String(Number(v.toPrecision(digits)));
+  const dual = (en, zh) => '<span class="en">'+en+'</span><span class="zh">'+zh+'</span>';
+  const node = (group, tag, attrs) => {
+    const e = document.createElementNS(ns,tag);
+    for (const [k,v] of Object.entries(attrs)) e.setAttribute(k,v);
+    by(group).append(e);
+    return e;
+  };
+  // Constant resistance and reactance circles, in reflection-coefficient coordinates.
+  for (const value of [.1,.2,.3,.4,.5,.6,.8,1,1.5,2,3,4,5,10]) {
+    const major = [.2,.5,1,2,5].includes(value);
+    const attrs = {'stroke-width':major ? .8 : .45, opacity:major ? 1 : .65};
+    node('grid','circle',{cx:100*value/(1+value),r:100/(1+value),...attrs});
+    for (const s of [-1,1]) node('grid','circle',{cx:100,cy:s*100/value,r:100/value,...attrs});
+    if (major && value!==1) node('axis','text',{x:100*(value-1)/(value+1),y:-3}).textContent=value;
+    if ([.5,1,2].includes(value)) for (const s of [-1,1]) {
+      const d = 1+value*value;
+      node('axis','text',{x:110*(value*value-1)/d,y:3-s*220*value/d}).textContent=(s>0?'+j':'−j')+value;
+    }
+  }
+  const gamma = (r,x) => {
+    const d = (1+r)**2+x*x;
+    return [100*(r*r+x*x-1)/d,-200*x/d];
+  };
+  // Increasing x and increasing b both trace clockwise arcs in SVG.
+  const arc = (start,end,a,b,c) => {
+    const radius = 100/(1+c);
+    const delta = Math.atan2(b,1+c)-Math.atan2(a,1+c);
+    return 'M'+start+' A'+radius+' '+radius+' 0 '+Number(Math.abs(delta)>Math.PI/2)+' '+Number(delta>0)+' '+end;
+  };
+  function component(series,value,w) {
+    if (value===0) return '—';
+    const L = series ? value>0 : value<0;
+    const n = (series === L ? Math.abs(value) : 1/Math.abs(value))/w;
+    const exponent = Math.min(3, Math.max(-6, Math.floor(Math.log10(n)/3)));
+    const prefix = ['a','f','p','n','µ','m','','k','M','G'][exponent+6];
+    return (L?'L ':'C ')+fmt(n/10**(3*exponent))+' '+prefix+(L?'H':'F');
+  }
+  let sign=1;
+  function render() {
+    const [f,z0,R,X] = inputs.map(input=>input.valueAsNumber);
+    const r=R/z0,x=X/z0,w=2*Math.PI*f*1e9;
+    const valid = f>0 && z0>0 && r>0 && [r,x,w].every(Number.isFinite) &&
+      Math.hypot(r,x)<1e5 && r>1e-8 && w>1e-12 && w<1e24 && z0>1e-12 && z0<1e12;
+    by('data').hidden = !valid;
+    by('error').hidden = valid;
+    by('path').style.display = valid ? '' : 'none';
+    by('choices').hidden = !valid || (r===1 && x===0);
+    if (!valid) return;
+    choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===0?sign===1:sign===-1)));
+    const seriesFirst = r<1;
+    const load=gamma(r,x), center=[0,0];
+    let middle,first,second;
+    if (seriesFirst) {
+      const u=sign*Math.sqrt(r*(1-r));
+      first=Math.abs(u-x)<=8*Number.EPSILON*Math.max(Math.abs(u),Math.abs(x)) ? 0 : (u-x)*z0;
+      second=u/r/z0;
+      middle=gamma(r,u);
+      by('a').setAttribute('d',arc(load,middle,x,u,r));
+      by('b').setAttribute('d',arc(middle,center,-u/r,0,1));
+    } else {
+      const g=r/(r*r+x*x), b=-x/(r*r+x*x);
+      // Evaluate sqrt(g*(1-g)) without subtracting nearly equal numbers at r = 1.
+      const v=sign*Math.sqrt(r*(r*(r-1)+x*x))/(r*r+x*x);
+      first=Math.abs(v-b)<=8*Number.EPSILON*Math.max(Math.abs(v),Math.abs(b)) ? 0 : (v-b)/z0;
+      second=v/g*z0;
+      middle=gamma(1,-v/g);
+      by('a').setAttribute('d',arc(load,middle,b,v,g));
+      by('b').setAttribute('d',arc(middle,center,-v/g,0,1));
+    }
+    for (const [id,pt] of [['start',load],['mid',middle]]) {
+      by(id).setAttribute('cx',pt[0]); by(id).setAttribute('cy',pt[1]);
+    }
+    const series=dual('Series','串联'), shunt=dual('Shunt','并联');
+    by('order').innerHTML = r===1 && x===0 ? dual('Already matched','负载已匹配') :
+      dual('Load → source','负载 → 源端');
+    by('first').innerHTML='1 · '+(seriesFirst?series:shunt);
+    by('second').innerHTML='2 · '+(seriesFirst?shunt:series);
+    by('v1').textContent=component(seriesFirst,first,w);
+    by('v2').textContent=component(!seriesFirst,second,w);
+    const mag=Math.hypot(...load)/100;
+    const phase=Math.atan2(-load[1],load[0])*180/Math.PI;
+    by('gamma').textContent=mag ? (mag>.99994?'≈1':fmt(mag))+' ∠ '+fmt(phase)+'°':'0';
+    by('vswr').textContent=fmt((1+mag)**2*((1+r)**2+x*x)/(4*r));
+  }
+  inputs.forEach(input=>input.addEventListener('input',render));
+  choices.forEach((button,i)=>button.addEventListener('click',()=>{sign=i===0?1:-1;render();}));
+  by('reset').addEventListener('click',()=>{
+    inputs.forEach(input=>input.value=input.defaultValue); sign=1; render();
+  });
+  function pick(e) {
+    const z0=by('z0').valueAsNumber;
+    if (!(z0>0)) return;
+    const s=svg.createSVGPoint();
+    s.x=e.clientX; s.y=e.clientY;
+    const p=s.matrixTransform(svg.getScreenCTM().inverse());
+    const snap=Math.hypot(p.x,p.y)<2;
+    const a=snap?0:p.x/100, b=snap?0:-p.y/100, d=(1-a)**2+b*b;
+    if (a*a+b*b>=1) return;
+    by('r').value=fmt(z0*(1-a*a-b*b)/d,6);
+    by('x').value=fmt(z0*(2*b)/d,6);
+    render();
+  }
+  svg.addEventListener('pointerdown',e=>{
+    if (e.isPrimary && e.button===0) { svg.setPointerCapture(e.pointerId); pick(e); }
+  });
+  svg.addEventListener('pointermove',e=>{if(svg.hasPointerCapture(e.pointerId))pick(e);});
+  render();
+})();
+  </script>
+</body>
+</html>
