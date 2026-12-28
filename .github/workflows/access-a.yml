@@ -1,0 +1,74 @@
+name: "邀请 A 开关"
+on:
+  workflow_dispatch:
+    inputs:
+      access:
+        description: "停用将对所有持有者生效。恢复会重新开放旧链接。"
+        type: choice
+        required: true
+        default: "停用"
+        options:
+          - "停用"
+          - "恢复"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: site-invitation-access
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    if: github.ref == 'refs/heads/main' && github.repository == 'passiondong/passiondong.github.io'
+    name: "更新并检查入口 A"
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MODE: ${{ inputs.access }}
+      GATE: i/9572227da5e5b4e48f/gate.txt
+      BASELINE: 348fd11348d487a3bfdb9ecea3fd294bdb74c092
+    steps:
+      - name: "仅修改对应的开关"
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="repos/$GITHUB_REPOSITORY/contents/$GATE"
+          current=$(gh api "$target?ref=main")
+          sha=$(jq -er .sha <<< "$current")
+          before=$(jq -er .content <<< "$current" | base64 --decode)
+          original=$(gh api "$target?ref=$BASELINE" --jq .content | base64 --decode)
+          [[ "$original" =~ ^[A-Za-z0-9_-]{80}$ ]]
+          [[ "$before" == "off" || "$before" == "$original" ]] || { echo '开关已更换，拒绝改写。'; exit 1; }
+          case "$MODE" in
+            停用) desired=off ;;
+            恢复) desired="$original" ;;
+            *) exit 1 ;;
+          esac
+          if [[ "$before" != "$desired" ]]; then
+            body=$(printf '%s\n' "$desired" | base64 -w 0)
+            gh api --method PUT "$target" -f message="Invitation A · $MODE" -f branch=main -f sha="$sha" -f content="$body" --silent
+          fi
+          echo "$desired" > "$RUNNER_TEMP/expected"
+      - name: "刷新 GitHub Pages"
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+      - name: "确认线上状态"
+        shell: bash
+        env:
+          GH_TOKEN: ""
+        run: |
+          set -euo pipefail
+          for n in {1..45}; do
+            if curl --fail --silent --max-time 8 "https://passiondong.github.io/$GATE?check=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$n" -o "$RUNNER_TEMP/observed" && cmp -s "$RUNNER_TEMP/observed" "$RUNNER_TEMP/expected"; then
+              echo "入口 A 已$MODE，线上验证通过。" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 6
+          done
+          echo '尚未确认线上更新，请查看 Pages 部署状态。'
+          exit 1
